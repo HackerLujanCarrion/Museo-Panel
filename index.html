@@ -119,6 +119,17 @@ svg.graf{width:100%;height:auto;display:block}
 svg.graf text{font:11px var(--f-num);fill:var(--tenue)}
 .leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--tenue);margin-top:8px}
 .leyenda .punto{display:inline-block;margin-right:6px;vertical-align:1px}
+.vivo-caja{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;align-items:start}
+@media (max-width:760px){.vivo-caja{grid-template-columns:1fr}}
+.pantalla{position:relative;aspect-ratio:4/3;background:#0b1220;border-radius:var(--r-tarjeta);overflow:hidden;border:1px solid var(--borde)}
+.pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pantalla .espera{position:absolute;inset:0;display:grid;place-items:center;color:#c8d2e4;font-size:14px;text-align:center;padding:20px}
+.vivo-tag{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);color:#fff;font:600 12px var(--f-titulo);padding:4px 9px;border-radius:999px;letter-spacing:.04em}
+.vivo-tag i{width:8px;height:8px;border-radius:50%;background:#ff4d4f;animation:lat 1.2s infinite}
+.vivo-tag.quieto i{background:#9aa4b2;animation:none}
+@keyframes lat{50%{opacity:.25}}
+.datos-vivo{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.datos-vivo dt{color:var(--tenue)}.datos-vivo dd{margin:0;font-variant-numeric:tabular-nums}
 .mapa-caja{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:start}
 @media (max-width:760px){.mapa-caja{grid-template-columns:1fr}}
 canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1px solid var(--borde);background:var(--pista)}
@@ -179,6 +190,7 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
 <div class="marco">
   <nav aria-label="Secciones">
     <a href="#dispositivos" data-v="dispositivos"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2 2 0 0 1 5 6.5h2.6L9.2 4h5.6l1.6 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></svg></span>Cámaras</a>
+    <a href="#envivo" data-v="envivo"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></span>En vivo</a>
     <a href="#historial" data-v="historial"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg></span>Historial</a>
     <a href="#mapa" data-v="mapa"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Mapa de calor</a>
     <a href="#conexion" data-v="conexion"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M1.5 9a15 15 0 0 1 21 0"/></svg></span>Conexión</a>
@@ -199,6 +211,27 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
           <thead><tr><th>Cámara</th><th>Estado</th><th>Personas</th><th>Ruido</th><th>WiFi</th><th>Última lectura</th><th>Ver</th></tr></thead>
           <tbody id="filas"><tr><td colspan="7" class="vacio">Esperando la primera lectura de una cámara…</td></tr></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- EN VIVO -->
+    <section data-vista="envivo" hidden>
+      <div class="titulo-vista"><h2>En vivo</h2><div class="grupo" id="selVivo"></div></div>
+      <div class="vivo-caja">
+        <div class="pantalla">
+          <img id="imgVivo" alt="Imagen en vivo de la cámara" hidden>
+          <div class="espera" id="esperaVivo">Conectando con la cámara…</div>
+          <span class="vivo-tag quieto" id="tagVivo"><i></i>EN VIVO</span>
+        </div>
+        <div class="panel">
+          <h3 id="vivoTitulo">—</h3>
+          <p class="sub">La cámara solo sube imágenes mientras esta vista está abierta. Al salir, deja de enviar.</p>
+          <dl class="datos-vivo">
+            <dt>Imagen</dt><dd id="vivoEdad">—</dd>
+            <dt>Velocidad</dt><dd id="vivoFps">—</dd>
+            <dt>Tamaño</dt><dd id="vivoKb">—</dd>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -243,6 +276,7 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
           <li><b>En línea</b>: llegó una lectura hace menos de 30 s.</li>
           <li><b>Personas</b>: conteo estable de la IA de la cámara.</li>
           <li><b>Leq 1 min</b>: nivel promedio del último minuto; <b>pico</b>: máximo de los últimos 5 s.</li>
+          <li><b>En vivo</b>: mientras alguien mira, la cámara sube unas 2 imágenes por segundo (≈100 MB por hora del plan gratis de 5 GB/mes). Si nadie mira, no sube nada.</li>
           <li>Esta página se actualiza sola: cámaras cada 5 s, gráficas y mapa cada 60 s.</li>
         </ul>
       </div>
@@ -350,6 +384,7 @@ const demo = (() => {
         for (let t = Math.floor((t1 - horas*3600)/paso)*paso; t <= t1; t += paso){ const n = curva(p,t);
           placas[p].push({t, personas:+n.toFixed(2), personas_max:Math.ceil(n+1), ruido_db:+(44+n*3.6).toFixed(1), ruido_pico:+(56+n*4).toFixed(1)}); } }
       return {paso_seg:paso, placas}; },
+    ver_foto({placa}){ return {placa, hora:ahora() + Math.random(), edad_ms:300 + Math.round(Math.random()*400), jpeg:fotoDemo(placa)}; },
     mapa({placa}){ const rej = Array.from({length:12}, () => Array(16).fill(0)); let total = 0;
       let s = placa === "sala1" ? 7 : 13; const az = () => (s = (s*16807) % 2147483647) / 2147483647;
       for (let k = 0; k < 2600; k++){ const [ox,oy] = objetos[placa][Math.floor(az()*objetos[placa].length)];
@@ -359,6 +394,19 @@ const demo = (() => {
   };
 })();
 
+// Imagen de ejemplo para la vista previa (una sala dibujada con gente que se mueve)
+function fotoDemo(placa){
+  const c = fotoDemo.c || (fotoDemo.c = Object.assign(document.createElement("canvas"), {width:320, height:240})), g = c.getContext("2d");
+  const t = Date.now()/1000, s = placa === "sala1" ? 0 : 1.7;
+  g.fillStyle = "#cfc6b4"; g.fillRect(0,0,320,240); g.fillStyle = "#a99b82"; g.fillRect(0,150,320,90);
+  g.fillStyle = "#6d5a43"; g.fillRect(40,50,70,60); g.fillRect(200,40,80,70); g.fillStyle = "#e8dfcc"; g.fillRect(46,56,58,48); g.fillRect(206,46,68,58);
+  g.fillStyle = "#8c7a62"; g.fillRect(140,120,40,40);
+  for (let k = 0; k < (placa === "sala1" ? 2 : 3); k++){ const x = 60 + ((t*18*(k+1) + k*90 + s*50) % 220), y = 175 + 10*Math.sin(t+k);
+    g.fillStyle = ["#2f4f7f","#7f2f3a","#3a6b3a"][k]; g.fillRect(x-9,y-40,18,40); g.beginPath(); g.arc(x,y-48,8,0,7); g.fillStyle = "#e0b48c"; g.fill(); }
+  g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0,224,320,16); g.fillStyle = "#fff"; g.font = "11px monospace";
+  g.fillText(new Date().toLocaleTimeString("es-PE") + "  " + placa + "  (ejemplo)", 6, 235);
+  return c.toDataURL("image/jpeg", .7).split(",")[1];
+}
 // ---- utilidades ----
 const color = p => COLORES[Math.max(0, nombres.indexOf(p)) % COLORES.length];
 const fmtHora = s => new Date(s*1000).toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"});
@@ -370,6 +418,7 @@ function wifi(rssi){ if (rssi == null) return "—"; const b = rssi > -55 ? 4 : 
   return `<span class="wifi" aria-hidden="true">${[5,8,11,14].map((h,i)=>`<i class="${i<b?"si":""}" style="height:${h}px"></i>`).join("")}</span>${rssi} dBm`; }
 const chip = (v, si, no) => v == null ? `<span class="estado gris">—</span>` : `<span class="estado ${v?"ok":"mal"}"><span class="punto"></span>${v?si:no}</span>`;
 const ICO_HIST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>';
+const ICO_VIVO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>';
 const ICO_MAPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>';
 
 // ---- vista Cámaras ----
@@ -397,12 +446,12 @@ function pintarPlacas(){
       <td><div class="barra n"><i style="--p:${pct}%;--c:${c}"></i>${p.ruido_db.toFixed(1)} dB</div><div class="sub2">Leq ${p.ruido_leq?.toFixed(1) ?? "—"} · pico ${p.ruido_pico?.toFixed(1) ?? "—"}</div></td>
       <td class="n">${wifi(p.rssi)}</td>
       <td class="n">${fmtHace(p.hace_seg)}<div class="sub2">encendida ${fmtDur(p.uptime_s)}</div></td>
-      <td><div class="acciones"><button title="Historial" aria-label="Historial de ${esc(info(p.placa).nombre)}" data-ir="historial">${ICO_HIST}</button><button title="Mapa de calor" aria-label="Mapa de ${esc(info(p.placa).nombre)}" data-ir="mapa" data-p="${esc(p.placa)}">${ICO_MAPA}</button></div></td>
+      <td><div class="acciones"><button title="En vivo" aria-label="Ver en vivo ${esc(info(p.placa).nombre)}" data-ir="envivo" data-p="${esc(p.placa)}">${ICO_VIVO}</button><button title="Historial" aria-label="Historial de ${esc(info(p.placa).nombre)}" data-ir="historial">${ICO_HIST}</button><button title="Mapa de calor" aria-label="Mapa de ${esc(info(p.placa).nombre)}" data-ir="mapa" data-p="${esc(p.placa)}">${ICO_MAPA}</button></div></td>
     </tr>`; }).join("") : `<tr><td colspan="7" class="vacio">${delPiso.length ? "Ninguna cámara coincide con la búsqueda." : e.placas.length ? `Todavía no hay cámaras en el piso ${piso}. Cuando instales una, agrégala en CAMARAS dentro de index.html.` : "Todavía no llega ninguna lectura. Enciende una ESP32 y aparecerá aquí en unos segundos."}</td></tr>`;
 }
 $("filtro").addEventListener("input", pintarPlacas);
 $("filas").addEventListener("click", ev => { const b = ev.target.closest("button[data-ir]"); if (!b) return;
-  if (b.dataset.p) placaMapa = b.dataset.p; location.hash = b.dataset.ir; });
+  if (b.dataset.p){ placaMapa = b.dataset.p; placaVivo = b.dataset.p; } location.hash = b.dataset.ir; });
 
 async function actualizarEstado(){
   try{
@@ -477,19 +526,71 @@ async function actualizarMapa(){
 }
 $("selPlaca").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; placaMapa = b.dataset.p; actualizarMapa(); });
 
+// ---- vista En vivo ----
+// Pide la última imagen cada ~0,5 s SOLO mientras esta vista está abierta y la pestaña visible.
+// Cada pedido también le avisa a la cámara "sigo mirando" (si se deja de pedir, la cámara para en ~20 s).
+let placaVivo = null, vivoCorriendo = false, vivoUltimaHora = null, vivoMarcas = [];
+const enVivoVisible = () => location.hash === "#envivo" && $("login").hidden && document.visibilityState === "visible";
+function pintarSelVivo(){
+  const delPiso = nombres.filter(n => info(n).piso === piso);
+  if (!delPiso.includes(placaVivo)) placaVivo = delPiso[0] || null;
+  $("selVivo").innerHTML = delPiso.map(n => `<button class="btn ${n===placaVivo?"on":""}" data-p="${esc(n)}">${esc(info(n).nombre)}</button>`).join("");
+  $("vivoTitulo").textContent = placaVivo ? info(placaVivo).nombre : `Piso ${piso}`;
+}
+function reiniciarVivo(msg){
+  vivoUltimaHora = null; vivoMarcas = [];
+  $("imgVivo").hidden = true; $("esperaVivo").hidden = false; $("esperaVivo").textContent = msg;
+  $("tagVivo").classList.add("quieto"); $("vivoEdad").textContent = "—"; $("vivoFps").textContent = "—"; $("vivoKb").textContent = "—";
+}
+async function bucleVivo(){
+  if (vivoCorriendo) return; vivoCorriendo = true;
+  try {
+    while (enVivoVisible()){
+      const t0 = Date.now();
+      if (!placaVivo){ pintarSelVivo(); if (!placaVivo){ reiniciarVivo(`Todavía no hay cámaras en el piso ${piso}.`); break; } }
+      const p = placaVivo;
+      try {
+        const f = await api("ver_foto", {placa: p});
+        if (p !== placaVivo) continue;   // cambiaron de cámara mientras esperaba
+        if (f.jpeg){
+          if (f.hora !== vivoUltimaHora){
+            vivoUltimaHora = f.hora; vivoMarcas.push(Date.now()); vivoMarcas = vivoMarcas.filter(x => Date.now() - x < 5000);
+            const b64 = f.jpeg.replace(/\s/g, "");
+            $("imgVivo").src = "data:image/jpeg;base64," + b64;
+            $("vivoKb").textContent = Math.round(b64.length * 3 / 4 / 1024) + " KB";
+          }
+          $("imgVivo").hidden = false; $("esperaVivo").hidden = true;
+          const viejo = f.edad_ms > 5000;
+          $("tagVivo").classList.toggle("quieto", viejo);
+          $("vivoEdad").textContent = viejo ? `congelada (hace ${Math.round(f.edad_ms/1000)} s)` : `hace ${(f.edad_ms/1000).toFixed(1)} s`;
+          $("vivoFps").textContent = vivoMarcas.length > 1 ? `${((vivoMarcas.length - 1) / ((vivoMarcas[vivoMarcas.length-1] - vivoMarcas[0]) / 1000)).toFixed(1)} imágenes/s` : "—";
+        } else {
+          reiniciarVivo("Avisando a la cámara… la primera imagen puede tardar hasta 10 s. Si no llega, revisa que la cámara esté en línea.");
+        }
+      } catch(e){ if (!$("login").hidden) break; $("esperaVivo").hidden = false; $("esperaVivo").textContent = "Sin conexión con Supabase. Reintentando…"; }
+      await new Promise(r => setTimeout(r, Math.max(150, 500 - (Date.now() - t0))));
+    }
+  } finally { vivoCorriendo = false; }
+}
+$("selVivo").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+  placaVivo = b.dataset.p; pintarSelVivo(); reiniciarVivo("Conectando con la cámara…"); bucleVivo(); });
+document.addEventListener("visibilitychange", () => { if (enVivoVisible()) bucleVivo(); });
+
 // ---- selector de piso ----
 $("pisos").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
   piso = +b.dataset.piso; try { localStorage.setItem("piso", piso); } catch(e) {}
   $("pisos").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-  pintarPlacas(); const v = location.hash.slice(1); if (v === "historial") actualizarHistorial(); if (v === "mapa") actualizarMapa(); });
+  pintarPlacas(); const v = location.hash.slice(1); if (v === "historial") actualizarHistorial(); if (v === "mapa") actualizarMapa();
+  if (v === "envivo"){ pintarSelVivo(); reiniciarVivo("Conectando con la cámara…"); bucleVivo(); } });
 
-// ---- navegación (#dispositivos, #historial, #mapa, #conexion) ----
+// ---- navegación (#dispositivos, #envivo, #historial, #mapa, #conexion) ----
 function mostrar(){
-  const v = (location.hash || "#dispositivos").slice(1), ok = ["dispositivos","historial","mapa","conexion"].includes(v) ? v : "dispositivos";
+  const v = (location.hash || "#dispositivos").slice(1), ok = ["dispositivos","envivo","historial","mapa","conexion"].includes(v) ? v : "dispositivos";
   document.querySelectorAll("[data-vista]").forEach(s => s.hidden = s.dataset.vista !== ok);
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("activo", a.dataset.v === ok));
   if (ok === "historial") actualizarHistorial();
   if (ok === "mapa") actualizarMapa();
+  if (ok === "envivo"){ pintarSelVivo(); if (!vivoCorriendo) reiniciarVivo("Conectando con la cámara…"); bucleVivo(); }
 }
 addEventListener("hashchange", mostrar);
 $("urlApi").textContent = `POST ${SUPABASE_URL}/rest/v1/rpc/registrar`;
