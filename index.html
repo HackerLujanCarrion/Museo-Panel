@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museo · datos en vivo</title>
+<style>
+  :root{
+    --fondo:#0d2240; --rejilla:rgba(150,190,240,.07); --panel:#11294c; --linea:#2c4f80;
+    --texto:#e6eef9; --tenue:#8fa8c8; --a:#f5b942; --b:#5fd3c6; --ok:#6fdc8c; --mal:#ff7a6b;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--texto);
+    font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background-image:linear-gradient(var(--rejilla) 1px,transparent 1px),linear-gradient(90deg,var(--rejilla) 1px,transparent 1px);
+    background-size:24px 24px}
+  main{max-width:1150px;margin:0 auto;padding:20px 16px 48px}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;
+    border-bottom:1px solid var(--linea);padding-bottom:12px;margin-bottom:20px}
+  h1{margin:0;font-size:22px;letter-spacing:.06em;text-transform:uppercase;font-weight:650}
+  h1 small{display:block;font-size:12px;color:var(--tenue);letter-spacing:.14em;font-weight:500}
+  h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tenue);margin:0 0 12px;font-weight:600}
+  .reloj{font-family:var(--mono);color:var(--tenue);font-size:13px}
+  .placas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px}
+  .caja{background:var(--panel);border:1px solid var(--linea);border-radius:6px;padding:16px;position:relative}
+  .caja .tag{position:absolute;top:-9px;left:12px;background:var(--fondo);padding:0 6px;font:600 11px var(--mono);
+    letter-spacing:.1em;color:var(--tenue);text-transform:uppercase}
+  .fila{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+  .num{font:600 56px/1 var(--mono)}
+  .unid{font-size:12px;color:var(--tenue);letter-spacing:.08em;text-transform:uppercase}
+  .medidor{flex:1;min-width:150px}
+  .barra{height:10px;background:#0a1a33;border:1px solid var(--linea);border-radius:5px;overflow:hidden;margin:6px 0 4px}
+  .barra i{display:block;height:100%;width:0;transition:width .5s;background:linear-gradient(90deg,var(--ok),var(--a) 60%,var(--mal))}
+  .db{font:600 26px var(--mono)}
+  .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin-top:14px;font-size:13px}
+  .datos b{display:block;font:500 15px var(--mono);color:var(--texto)}
+  .datos span{color:var(--tenue);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .chip{font:500 11px var(--mono);padding:3px 8px;border-radius:20px;border:1px solid var(--linea);color:var(--tenue)}
+  .chip.ok{border-color:var(--ok);color:var(--ok)} .chip.mal{border-color:var(--mal);color:var(--mal)}
+  .punto{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .abajo{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+  @media (max-width:820px){.abajo{grid-template-columns:1fr}}
+  svg text{font:11px var(--mono);fill:var(--tenue)}
+  .leyenda{display:flex;gap:16px;font-size:12px;color:var(--tenue);margin-top:6px;flex-wrap:wrap}
+  .controles{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  button{font:500 12px var(--mono);background:transparent;color:var(--tenue);border:1px solid var(--linea);
+    border-radius:4px;padding:4px 10px;cursor:pointer}
+  button.activo{color:var(--fondo);background:var(--a);border-color:var(--a)}
+  canvas{width:100%;height:auto;display:block;border:1px solid var(--linea);border-radius:4px;background:#0a1a33}
+  .vacio{color:var(--tenue);font-size:14px;padding:24px 0;text-align:center}
+  .nota{font-size:12px;color:var(--tenue);margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><small>Nodos ESP32-S3 · sala de exhibición</small>Personas y ruido en vivo</h1>
+    <div class="reloj" id="reloj">conectando…</div>
+  </header>
+
+  <section class="placas" id="placas"><div class="vacio">Esperando la primera lectura de una placa…</div></section>
+
+  <section class="abajo">
+    <div class="caja"><span class="tag">historial</span>
+      <div class="controles" id="rangos">
+        <button data-h="1">1 h</button><button data-h="3" class="activo">3 h</button>
+        <button data-h="12">12 h</button><button data-h="24">24 h</button>
+      </div>
+      <h2>Personas (promedio)</h2><svg id="gPersonas" viewBox="0 0 640 170" width="100%"></svg>
+      <h2 style="margin-top:14px">Ruido (dB promedio)</h2><svg id="gRuido" viewBox="0 0 640 170" width="100%"></svg>
+      <div class="leyenda" id="leyenda"></div>
+    </div>
+    <div class="caja"><span class="tag">mapa de calor</span>
+      <div class="controles" id="selPlaca"></div>
+      <canvas id="mapa" width="480" height="360"></canvas>
+      <div class="nota" id="notaMapa">Dónde estuvo la gente en las últimas 24 h, visto desde la cámara.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ======== CONFIGURACIÓN ========
+// Vacío  -> el panel le pide los datos al servidor FastAPI que lo sirve (PC o Raspberry).
+// Lleno  -> el panel le pide los datos a Supabase (versión en internet, GitHub Pages).
+//   Los dos valores salen de Supabase -> Project Settings -> API (o "Connect").
+//   La clave "publishable"/"anon" es PÚBLICA a propósito: solo deja llamar a las funciones.
+const SUPABASE_URL = "https://hthwutwtbhzponwjxpye.supabase.co";
+const SUPABASE_CLAVE = "sb_publishable_szEOA-bktUy1hdGLUCSXTQ_Jw0M_q-o";
+// ===============================
+
+// api("estado"), api("historial", {horas: 3}), api("mapa", {placa: "sala1", horas: 24})
+async function api(nombre, args = {}){
+  let r;
+  if (SUPABASE_URL){
+    r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${nombre}`, {method: "POST",
+      headers: {"Content-Type": "application/json", "apikey": SUPABASE_CLAVE},
+      body: JSON.stringify(args)});
+  } else {
+    r = await fetch(`/api/${nombre}?` + new URLSearchParams(args));
+  }
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+const COLORES = ["var(--a)", "var(--b)", "#c39bff", "#ff9bd2"];
+const color = i => COLORES[i % COLORES.length];
+let horas = 3, placaMapa = null, nombres = [];
+
+const $ = id => document.getElementById(id);
+const fmtHora = s => new Date(s * 1000).toLocaleTimeString("es-PE", {hour: "2-digit", minute: "2-digit"});
+function fmtUptime(s){ if (s == null) return "—"; const h = Math.floor(s/3600), m = Math.floor(s%3600/60); return h ? `${h} h ${m} min` : `${m} min`; }
+const val = (v, suf = "") => v == null ? "—" : v + suf;
+
+
+// ---- tarjetas de cada placa (cada 5 s) ----
+async function actualizarEstado(){
+  try{
+    const e = await api("estado");
+    $("reloj").textContent = "servidor " + new Date(e.hora_servidor*1000).toLocaleString("es-PE");
+    if (!e.placas.length) return;
+    nombres = e.placas.map(p => p.placa);
+    if (!placaMapa) { placaMapa = nombres[0]; dibujarBotonesMapa(); actualizarMapa(); }
+    $("placas").innerHTML = e.placas.map((p, i) => {
+      const pct = Math.max(0, Math.min(100, (p.ruido_db - 30) / 70 * 100));
+      const chip = (ok, si, no) => `<span class="chip ${ok == null ? "" : ok ? "ok" : "mal"}">${ok == null ? si + " ?" : ok ? si : no}</span>`;
+      return `<div class="caja"><span class="tag"><span class="punto" style="background:${color(i)}"></span>${p.placa}</span>
+        <div class="fila">
+          <div><div class="num">${p.personas}</div><div class="unid">personas ahora</div></div>
+          <div class="medidor"><div class="unid">ruido</div><div class="db">${p.ruido_db.toFixed(1)} <small class="unid">dB</small></div>
+            <div class="barra"><i style="width:${pct}%"></i></div>
+            <div class="unid">Leq 1 min ${val(p.ruido_leq?.toFixed(1))} · pico ${val(p.ruido_pico?.toFixed(1))}</div></div>
+        </div>
+        <div class="datos">
+          <div><span>máx. visto</span><b>${val(p.personas_max)}</b></div>
+          <div><span>WiFi</span><b>${val(p.rssi, " dBm")}</b></div>
+          <div><span>encendida</span><b>${fmtUptime(p.uptime_s)}</b></div>
+          <div><span>RAM libre</span><b>${p.heap_libre == null ? "—" : Math.round(p.heap_libre/1024) + " KB"}</b></div>
+          <div><span>hora placa</span><b>${p.hora_placa ? p.hora_placa.slice(11) : "—"}</b></div>
+          <div><span>última</span><b>hace ${p.hace_seg} s</b></div>
+        </div>
+        <div class="chips">${chip(p.en_linea, "en línea", "sin señal")}${chip(p.abierto, "horario: abierto", "horario: cerrado")}
+          ${chip(p.watchdog, "watchdog activo", "watchdog apagado")}${p.corte_wdt ? '<span class="chip mal">reinicio por watchdog</span>' : ""}</div>
+      </div>`;
+    }).join("");
+  }catch(err){ $("reloj").textContent = "sin conexión con el servidor"; }
+}
+
+// ---- gráficas (cada 60 s) ----
+function grafica(svg, series, campo, min0){
+  const W = 640, H = 170, iz = 36, de = 8, ar = 8, ab = 22;
+  let pts = Object.values(series).flat();
+  if (!pts.length){ svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle">sin datos todavía</text>`; return; }
+  const t0 = Math.min(...pts.map(p => p.t)), t1 = Math.max(...pts.map(p => p.t), t0 + 60);
+  let y0 = min0 ? 0 : Math.floor(Math.min(...pts.map(p => p[campo])) - 2), y1 = Math.ceil(Math.max(...pts.map(p => p[campo])) + 1);
+  if (y1 <= y0) y1 = y0 + 1;
+  const X = t => iz + (t - t0) / (t1 - t0) * (W - iz - de), Y = v => H - ab - (v - y0) / (y1 - y0) * (H - ar - ab);
+  let s = "";
+  for (let k = 0; k <= 4; k++){ const v = y0 + (y1 - y0) * k / 4, y = Y(v);
+    s += `<line x1="${iz}" x2="${W-de}" y1="${y}" y2="${y}" stroke="rgba(150,190,240,.12)"/><text x="${iz-6}" y="${y+4}" text-anchor="end">${(Math.round(v*10)/10)}</text>`; }
+  for (let k = 0; k <= 4; k++){ const t = t0 + (t1 - t0) * k / 4; s += `<text x="${X(t)}" y="${H-6}" text-anchor="${k == 0 ? "start" : k == 4 ? "end" : "middle"}">${fmtHora(t)}</text>`; }
+  Object.keys(series).forEach((n, i) => {
+    const d = series[n].map((p, j) => (j ? "L" : "M") + X(p.t).toFixed(1) + " " + Y(p[campo]).toFixed(1)).join(" ");
+    s += `<path d="${d}" fill="none" stroke="${color(nombres.indexOf(n) < 0 ? i : nombres.indexOf(n))}" stroke-width="2" stroke-linejoin="round"/>`;
+  });
+  svg.innerHTML = s;
+}
+async function actualizarHistorial(){
+  try{
+    const h = await api("historial", {horas});
+    grafica($("gPersonas"), h.placas, "personas", true);
+    grafica($("gRuido"), h.placas, "ruido_db", false);
+    $("leyenda").innerHTML = Object.keys(h.placas).map((n, i) =>
+      `<span><span class="punto" style="background:${color(nombres.indexOf(n) < 0 ? i : nombres.indexOf(n))}"></span>${n}</span>`).join("") +
+      `<span>un punto cada ${h.paso_seg >= 3600 ? "hora" : h.paso_seg/60 + " min"}</span>`;
+  }catch(err){}
+}
+$("rangos").onclick = ev => { const b = ev.target.closest("button"); if (!b) return;
+  horas = +b.dataset.h; [...$("rangos").children].forEach(x => x.classList.toggle("activo", x === b)); actualizarHistorial(); };
+
+// ---- mapa de calor (cada 60 s) ----
+function dibujarBotonesMapa(){
+  $("selPlaca").innerHTML = nombres.map(n => `<button class="${n === placaMapa ? "activo" : ""}" data-p="${n}">${n}</button>`).join("");
+}
+$("selPlaca").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; placaMapa = b.dataset.p; dibujarBotonesMapa(); actualizarMapa(); };
+function calor(f){ // 0..1 -> azul oscuro, turquesa, amarillo, rojo
+  const c = [[10,26,51],[40,120,160],[95,211,198],[245,185,66],[255,90,70]];
+  const x = f * (c.length - 1), i = Math.min(Math.floor(x), c.length - 2), t = x - i;
+  return `rgb(${c[i].map((v, k) => Math.round(v + (c[i+1][k] - v) * t)).join(",")})`;
+}
+async function actualizarMapa(){
+  if (!placaMapa) return;
+  try{
+    const m = await api("mapa", {placa: placaMapa, horas: 24});
+    const cv = $("mapa"), g = cv.getContext("2d"), w = cv.width / m.columnas, h = cv.height / m.filas;
+    const max = Math.max(1, ...m.rejilla.flat());
+    g.clearRect(0, 0, cv.width, cv.height);
+    m.rejilla.forEach((fila, y) => fila.forEach((v, x) => { g.fillStyle = calor(Math.sqrt(v / max)); g.fillRect(x*w, y*h, w + .5, h + .5); }));
+    g.strokeStyle = "rgba(150,190,240,.10)";
+    for (let x = 1; x < m.columnas; x++){ g.beginPath(); g.moveTo(x*w, 0); g.lineTo(x*w, cv.height); g.stroke(); }
+    for (let y = 1; y < m.filas; y++){ g.beginPath(); g.moveTo(0, y*h); g.lineTo(cv.width, y*h); g.stroke(); }
+    $("notaMapa").textContent = `${placaMapa}: ${m.total} posiciones guardadas en las últimas 24 h (rojo = donde más tiempo hubo gente).`;
+  }catch(err){}
+}
+
+actualizarEstado(); actualizarHistorial();
+// Cada placa manda cada 10 s: no sirve preguntar más seguido. Además, en Supabase gratis
+// cada respuesta gasta "egress" (5 GB al mes): así una pestaña abierta todo el día gasta ~0,7 GB/mes.
+setInterval(actualizarEstado, 5000);
+setInterval(() => { actualizarHistorial(); actualizarMapa(); }, 60000);
+</script>
+</body>
+</html>
