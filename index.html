@@ -130,6 +130,24 @@ svg.graf text{font:11px var(--f-num);fill:var(--tenue)}
 @keyframes lat{50%{opacity:.25}}
 .datos-vivo{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
 .datos-vivo dt{color:var(--tenue)}.datos-vivo dd{margin:0;font-variant-numeric:tabular-nums}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:16px}
+.st-card{border:1px solid var(--borde);border-radius:var(--r-tarjeta);padding:16px 18px;background:var(--superficie)}
+.st-card>span{display:block;font-size:12px;color:var(--tenue);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.st-card b.grande{display:block;font:700 30px/1.15 var(--f-num);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.st-card small{color:var(--tenue);font-size:12.5px}
+.corazon{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--bien);margin-right:6px;vertical-align:1px}
+.corazon.late{animation:latir .5s ease-out}
+.corazon.mal{background:var(--mal)}.corazon.gris{background:var(--tenue)}
+@keyframes latir{0%{transform:scale(1.9);box-shadow:0 0 0 6px color-mix(in srgb,var(--bien) 30%,transparent)}100%{transform:scale(1)}}
+.cuenta{position:relative;height:16px;border-radius:999px;background:var(--fila-hover);overflow:hidden;margin:12px 0 6px}
+.cuenta i{position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c);border-radius:999px;transition:width .25s linear}
+.cuenta-marcas{display:flex;justify-content:space-between;font-size:12px;color:var(--tenue);font-variant-numeric:tabular-nums}
+.ecg{width:100%;height:110px;display:block}
+.ecg text{font-size:11px;fill:var(--tenue)}
+.lista-st{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
+.lista-st dt{color:var(--tenue)}.lista-st dd{margin:0;font-variant-numeric:tabular-nums}
+.aviso-st{border-radius:var(--r-ctrl);padding:10px 14px;font-size:14px;margin-bottom:16px}
+.aviso-st.ok{background:var(--bien-fondo);color:var(--bien)}.aviso-st.mal{background:var(--mal-fondo);color:var(--mal)}.aviso-st.gris{background:var(--fila-hover);color:var(--tenue)}
 .mapa-caja{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:start}
 @media (max-width:760px){.mapa-caja{grid-template-columns:1fr}}
 canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1px solid var(--borde);background:var(--pista)}
@@ -139,6 +157,35 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
 .ayuda code{font-family:var(--f-num);background:var(--fila-hover);padding:1px 6px;border-radius:4px;font-size:13px}
 .ayuda pre{background:var(--fila-hover);padding:12px;border-radius:var(--r-ctrl);overflow-x:auto;font:13px/1.5 var(--f-num)}
 .ayuda li{margin-bottom:6px}
+
+.filtros{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filtros .btn{padding:5px 11px;font-size:13px}
+.registro{list-style:none;margin:0;padding:0;max-height:430px;overflow-y:auto}
+.registro li{display:grid;grid-template-columns:12px 1fr;gap:12px;padding:10px 4px;border-bottom:1px solid var(--borde)}
+.registro li:last-child{border-bottom:0}
+.registro li>i{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--tenue)}
+.registro li.wdt>i{background:var(--mal);box-shadow:0 0 0 4px var(--mal-fondo)}
+.registro li.corte>i{background:var(--aviso)}
+.registro li.normal>i{background:var(--acento)}
+.registro li.dormir>i{background:var(--pista);border:2px solid var(--tenue)}
+.registro li.wdt b{color:var(--mal)}
+.registro li small{display:block;color:var(--tenue);font-size:13px;margin-top:2px}
+.registro li.vacio{display:block;padding:24px 8px;color:var(--tenue);text-align:center}
+.subtitulo{margin:24px 0 10px;font:600 15px var(--f-titulo)}
+.nota{color:var(--tenue);font-size:13px;margin:12px 0 0;max-width:80ch}
+.fecha input{border:1px solid var(--borde);background:var(--superficie);border-radius:var(--r-ctrl);padding:6px 10px;height:100%}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.acerca{max-width:920px}
+.acerca .intro{font-size:16px;margin:0 0 20px;max-width:70ch}
+.pasos{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.pasos li{display:grid;grid-template-columns:44px 1fr;gap:14px;border:1px solid var(--borde);border-radius:var(--r-tarjeta);padding:16px;background:var(--superficie)}
+.paso-ico{width:44px;height:44px;border-radius:var(--r-ico);display:grid;place-items:center;background:var(--c0);color:var(--acento)}
+.paso-ico svg{width:24px;height:24px}
+.pasos h3{margin:2px 0 4px;font:600 15px var(--f-titulo)}
+.pasos p,.acerca .panel p{margin:0;font-size:14px;color:var(--texto)}
+.pasos a{color:var(--acento)}
+.glosario{margin:6px 0 0;padding-left:18px;font-size:14px}
+.glosario li{margin-bottom:5px}
 
 /* teléfono: el menú pasa a una barra de pestañas arriba */
 @media (max-width:820px){
@@ -191,11 +238,14 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
   <nav aria-label="Secciones">
     <a href="#dispositivos" data-v="dispositivos"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2 2 0 0 1 5 6.5h2.6L9.2 4h5.6l1.6 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></svg></span>Cámaras</a>
     <a href="#envivo" data-v="envivo"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></span>En vivo</a>
+    <a href="#estado" data-v="estado"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 10.5h5v3h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span>Estado del dispositivo</a>
+    <a href="#estadisticas" data-v="estadisticas"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></span>Estadísticas</a>
     <a href="#historial" data-v="historial"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg></span>Historial</a>
+    <a href="#resumen" data-v="resumen"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Resumen</a>
     <a href="#mapa" data-v="mapa"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Mapa de calor</a>
-    <a href="#conexion" data-v="conexion"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M1.5 9a15 15 0 0 1 21 0"/></svg></span>Conexión</a>
+    <a href="#acerca" data-v="acerca"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></span>Acerca del proyecto</a>
     <div class="sep"></div>
-    <div class="pie">ESP32-S3 · INMP441<br>OV2640 · DS3231</div>
+    <div class="pie">ESP32-S3 · INMP441<br>DS3231 · NE555</div>
   </nav>
 
   <main>
@@ -203,7 +253,6 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
     <section data-vista="dispositivos">
       <div class="titulo-vista">
         <h2 id="tituloCamaras">Cámaras</h2>
-        <label class="buscar"><input id="filtro" type="search" placeholder="Buscar cámara" aria-label="Buscar cámara"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span></label>
       </div>
       <div class="kpis" id="kpis"></div>
       <div class="tabla-caja">
@@ -235,6 +284,60 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
       </div>
     </section>
 
+    <!-- ESTADO DEL DISPOSITIVO -->
+    <section data-vista="estado" hidden>
+      <div class="titulo-vista"><h2>Estado del dispositivo</h2><div class="grupo" id="selEstado"></div></div>
+      <div class="aviso-st gris" id="edAviso">Esperando datos…</div>
+      <div class="st-grid">
+        <div class="st-card"><span>Último reinicio por watchdog</span><b class="grande" id="edWdtHora">—</b><small id="edWdtSub">—</small></div>
+        <div class="st-card"><span>Reinicios por watchdog</span><b class="grande" id="edWdtTotal">—</b><small id="edWdtTotalSub">en total</small></div>
+        <div class="st-card"><span>Encendida desde</span><b class="grande" id="edDesde">—</b><small id="edDesdeSub">—</small></div>
+      </div>
+      <div class="dos">
+        <div class="panel">
+          <h3>Ahora mismo</h3>
+          <p class="sub">Según el último reporte de la cámara (llega cada 10 s).</p>
+          <dl class="lista-st" id="edLista"></dl>
+        </div>
+        <div class="panel">
+          <h3>Registro de reinicios y cortes</h3>
+          <p class="sub" id="edRegSub">Cuándo se reinició la cámara y cuándo dejó de reportar.</p>
+          <div class="filtros">
+            <div class="grupo" id="edDias"><button class="btn" data-d="1">24 h</button><button class="btn on" data-d="7">7 días</button><button class="btn" data-d="30">30 días</button></div>
+            <div class="grupo" id="edFiltro"><button class="btn on" data-f="todo">Todo</button><button class="btn" data-f="watchdog">Solo watchdog</button></div>
+          </div>
+          <ol class="registro" id="edRegistro"><li class="vacio">Cargando…</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTADÍSTICAS (watchdog) -->
+    <section data-vista="estadisticas" hidden>
+      <div class="titulo-vista"><h2>Estadísticas</h2><div class="grupo" id="selStats"></div></div>
+      <div class="aviso-st gris" id="stAviso">Esperando datos…</div>
+      <div class="st-grid">
+        <div class="st-card"><span>Latido al watchdog</span><b class="grande"><i class="corazon gris" id="stCorazon"></i><span id="stUltimo">—</span></b><small id="stUltimoSub">desde el último pulso</small></div>
+        <div class="st-card"><span>Pulsos enviados</span><b class="grande" id="stPulsos">—</b><small id="stPulsosSub">desde que encendió</small></div>
+        <div class="st-card"><span>Reinicios por watchdog</span><b class="grande" id="stCortes">—</b><small id="stCortesSub">en total</small></div>
+      </div>
+      <div class="dos">
+        <div class="panel">
+          <h3>Cuenta regresiva del watchdog</h3>
+          <p class="sub" id="stCuentaSub">Si la ESP32 deja de mandar el pulso, el NE555 corta la energía y la reinicia.</p>
+          <div class="cuenta"><i id="stBarra" style="--p:0%;--c:var(--bien)"></i></div>
+          <div class="cuenta-marcas"><span>0 s</span><span id="stCuentaTxt">—</span><span id="stCorteTxt">corte</span></div>
+          <h3 style="margin-top:22px">Pulsos del último minuto</h3>
+          <p class="sub">Cada marca es un pulso al NE555. Se calcula con el último reporte de la cámara (llega cada 10 s).</p>
+          <svg class="ecg" id="stEcg" viewBox="0 0 560 110" preserveAspectRatio="none" aria-label="Pulsos del último minuto"></svg>
+        </div>
+        <div class="panel">
+          <h3>Estado del sistema</h3>
+          <p class="sub">El pulso solo sale si la IA y el micrófono están funcionando.</p>
+          <dl class="lista-st" id="stLista"></dl>
+        </div>
+      </div>
+    </section>
+
     <!-- HISTORIAL -->
     <section data-vista="historial" hidden>
       <div class="titulo-vista"><h2>Historial</h2>
@@ -245,6 +348,29 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
         <div class="panel"><h3>Ruido</h3><p class="sub">dB promedio por intervalo</p><svg class="graf" id="gRuido" viewBox="0 0 560 200"></svg></div>
       </div>
       <div class="leyenda" id="leyenda"></div>
+    </section>
+
+    <!-- RESUMEN DEL DÍA -->
+    <section data-vista="resumen" hidden>
+      <div class="titulo-vista"><h2 id="rsTitulo">Resumen del día</h2>
+        <div class="grupo" id="rsDia"><button class="btn on" data-d="0">Hoy</button><button class="btn" data-d="1">Ayer</button>
+          <label class="fecha"><span class="oculto">Elegir día</span><input type="date" id="rsFecha"></label>
+          <button class="btn" id="rsCsv" title="Descargar los datos por hora en un archivo que abre Excel"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar CSV</button></div>
+      </div>
+      <div class="aviso-st gris" id="rsAviso" hidden></div>
+      <div class="kpis" id="rsKpis"></div>
+      <div class="dos">
+        <div class="panel"><h3>Personas por hora</h3><p class="sub">Barra: promedio de personas a la vez · línea: máximo de esa hora</p><svg class="graf" id="rsGPersonas" viewBox="0 0 560 200"></svg></div>
+        <div class="panel"><h3>Ruido por hora</h3><p class="sub">dB promedio de cada hora (verde tranquilo, ámbar conversación, rojo fuerte)</p><svg class="graf" id="rsGRuido" viewBox="0 0 560 200"></svg></div>
+      </div>
+      <h3 class="subtitulo">Por cámara</h3>
+      <div class="tabla-caja">
+        <table>
+          <thead><tr><th>Cámara</th><th>Llegadas estimadas</th><th>Máximo a la vez</th><th>Hora pico</th><th>Ruido promedio</th><th>Ruido más fuerte</th><th>Tiempo con datos</th></tr></thead>
+          <tbody id="rsCamaras"><tr><td colspan="7" class="vacio">—</td></tr></tbody>
+        </table>
+      </div>
+      <p class="nota">Las <b>llegadas</b> son un estimado: se suma cada vez que el conteo de la cámara sube (si alguien sale y vuelve a entrar, cuenta dos veces). Las horas son de Perú.</p>
     </section>
 
     <!-- MAPA -->
@@ -260,25 +386,41 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
       </div>
     </section>
 
-    <!-- CONEXIÓN -->
-    <section data-vista="conexion" hidden>
-      <div class="titulo-vista"><h2>Conexión</h2></div>
-      <div class="ayuda">
-        <p>Cada ESP32 manda una lectura cada 10 s a la API de Supabase:</p>
-        <pre id="urlApi"></pre>
-        <p>con este cuerpo JSON (la clave de cada cámara va solo en su firmware):</p>
-        <pre>{"placa": "sala1", "clave": "…",
- "datos": {"personas": 2, "ruido_db": 58.3, "ruido_leq": 55.1,
-           "ruido_pico": 71.0, "posiciones": [[0.41, 0.62]],
-           "rssi": -61, "watchdog": true, "abierto": true}}</pre>
-        <ul>
-          <li><b>Pisos</b>: cada cámara se asigna a un piso en <code>CAMARAS</code>, al inicio del código de esta página.</li>
-          <li><b>En línea</b>: llegó una lectura hace menos de 30 s.</li>
-          <li><b>Personas</b>: conteo estable de la IA de la cámara.</li>
-          <li><b>Leq 1 min</b>: nivel promedio del último minuto; <b>pico</b>: máximo de los últimos 5 s.</li>
-          <li><b>En vivo</b>: mientras alguien mira, la cámara sube unas 2 imágenes por segundo (≈100 MB por hora del plan gratis de 5 GB/mes). Si nadie mira, no sube nada.</li>
-          <li>Esta página se actualiza sola: cámaras cada 5 s, gráficas y mapa cada 60 s.</li>
-        </ul>
+    <!-- ACERCA DEL PROYECTO -->
+    <section data-vista="acerca" hidden>
+      <div class="titulo-vista"><h2>Acerca del proyecto</h2></div>
+      <div class="acerca">
+        <p class="intro">La <b>cámara del piso 2</b> es un aparato pequeño que va casi en el techo. Cuenta cuántas personas hay frente a las obras y mide el ruido, sin guardar fotos. Así funciona, paso a paso:</p>
+        <ol class="pasos">
+          <li><span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2 2 0 0 1 5 6.5h2.6L9.2 4h5.6l1.6 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></svg></span>
+            <div><h3>1. Mira</h3><p>Una cámara pequeña conectada a una <b>ESP32-S3</b> (un microcontrolador, como una computadora del tamaño de una moneda) toma varias imágenes por segundo de la sala.</p></div></li>
+          <li><span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/><circle cx="17.5" cy="8.5" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8v1"/></svg></span>
+            <div><h3>2. Cuenta personas con IA</h3><p>Dentro de la misma ESP32 corre una <b>inteligencia artificial</b> entrenada para reconocer personas. Analiza unas 3 imágenes por segundo y dice cuántas hay y dónde están. La imagen se borra enseguida: <b>solo se guarda el número y la posición</b> (para el mapa de calor).</p></div></li>
+          <li><span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+            <div><h3>3. Escucha el ruido</h3><p>Un micrófono digital <b>INMP441</b> mide qué tan fuerte es el sonido, en decibeles (dB). No graba voces: solo calcula el nivel promedio, el promedio del último minuto y el pico.</p></div></li>
+          <li><span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h3>4. Sigue el horario del museo</h3><p>Un reloj <b>DS3231</b> con su propia pila sabe la hora aunque se vaya la luz. Cuando el museo cierra, la cámara se duerme para ahorrar energía, y el reloj la despierta cuando abre.</p></div></li>
+          <li><span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></span>
+            <div><h3>5. Se cuida sola (watchdog)</h3><p>Un circuito aparte con un <b>NE555</b> funciona como un “perro guardián”. Mientras la IA y el micrófono andan bien, la ESP32 le manda un pulso cada 5 s. Si se cuelga y pasan unos 29 s sin pulso, el NE555 le corta la energía un momento y la reinicia sola. Cada reinicio queda anotado en <a href="#estado">Estado del dispositivo</a>.</p></div></li>
+          <li><span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18z"/><path d="M12 11v6m0-6-2.5 2.5M12 11l2.5 2.5"/></svg></span>
+            <div><h3>6. Lo envía a la nube</h3><p>Cada <b>10 segundos</b>, por el WiFi del museo, manda un mensaje cifrado con el conteo, el ruido y su estado a una base de datos en internet. Esta página lee esa base de datos y se actualiza sola.</p></div></li>
+        </ol>
+        <div class="dos">
+          <div class="panel">
+            <h3>De dónde saca la energía</h3>
+            <p>Un adaptador de 12 V queda abajo y un cable largo sube hasta la cámara. Junto a la placa hay un fusible, una protección contra picos y contra conectar los cables al revés, y un regulador que baja a 5 V.</p>
+          </div>
+          <div class="panel">
+            <h3>Qué significa cada cosa del panel</h3>
+            <ul class="glosario">
+              <li><b>En línea</b>: llegó un reporte hace menos de 30 s.</li>
+              <li><b>Personas</b>: cuántas ve la IA en este momento; <b>máx</b> es lo más alto visto a la vez.</li>
+              <li><b>Leq 1 min</b>: ruido promedio del último minuto; <b>pico</b>: lo más fuerte de los últimos 5 s.</li>
+              <li><b>En vivo</b>: la cámara solo manda imágenes mientras alguien está mirando esa vista.</li>
+              <li><b>Mapa de calor</b>: dónde se quedó más tiempo la gente, visto desde la cámara.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -378,12 +520,29 @@ const demo = (() => {
       return {placa:p, hora:t-(i?4:2), hace_seg:i?4:2, en_linea:true, personas:n, personas_max:est[p].max,
         ruido_db:+db.toFixed(1), ruido_leq:+(db-1.8).toFixed(1), ruido_pico:+(db+9+Math.random()*6).toFixed(1),
         abierto:true, watchdog:true, corte_wdt:false, rssi:i?-71:-58, uptime_s:t-est[p].inicio,
-        heap_libre:i?151200:163800, hora_placa:new Date().toISOString().slice(0,19).replace("T"," ")}; })}; },
+        heap_libre:i?151200:163800, latido_ok:true, latidos:Math.floor((t-est[p].inicio)/5), ms_ultimo_latido:(t*1000 - est[p].inicio*1000) % 5000,
+        latido_cada_ms:5000, corte_seg:29, cortes_wdt:i?2:0, reinicios:i?9:4, hora_placa:new Date(Date.now() - 5*3600000).toISOString().slice(0,19).replace("T"," ")}; })}; },
     historial({horas}){ const paso = horas <= 6 ? 60 : horas <= 72 ? 600 : 3600, t1 = ahora(), placas = {};
       for (const p of ["sala1","sala2"]){ placas[p] = [];
         for (let t = Math.floor((t1 - horas*3600)/paso)*paso; t <= t1; t += paso){ const n = curva(p,t);
           placas[p].push({t, personas:+n.toFixed(2), personas_max:Math.ceil(n+1), ruido_db:+(44+n*3.6).toFixed(1), ruido_pico:+(56+n*4).toFixed(1)}); } }
       return {paso_seg:paso, placas}; },
+    eventos_dispositivo({placa, dias}){ const t = ahora(), up = t - est[placa].inicio, h = 3600;
+      const r = [{hora:t-up, tipo:placa === "sala2" ? "watchdog" : "despertar", antes_s:placa === "sala2" ? 3*h+1240 : null, hora_placa:null},
+                 {hora:t-up-3*h-1240, tipo:"despertar", antes_s:null, hora_placa:null},
+                 {hora:t-26*h, tipo:"watchdog", antes_s:5*h+620, hora_placa:null},
+                 {hora:t-50*h, tipo:"reinicio", antes_s:2*h, hora_placa:null}].filter(x => x.hora > t - dias*86400);
+      r.forEach(x => { x.hora_placa = new Date((x.hora - 5*h)*1000).toISOString().slice(0,19).replace("T"," "); });
+      const g = [{desde:t-up-3*h-1240-15*h, hasta:t-up-3*h-1240+20}, {desde:t-30*h, hasta:t-30*h+190}].filter(x => x.hasta > t - dias*86400).map(x => ({...x, seg:x.hasta-x.desde}));
+      return {placa, hora_servidor:t, reinicios:r, sin_senal:g}; },
+    resumen_dia({dia}){ const placas = {}, hoy = dia === new Date().toLocaleDateString("en-CA", {timeZone:"America/Lima"});
+      const hFin = hoy ? Math.min(17, +new Date().toLocaleTimeString("en-GB", {timeZone:"America/Lima", hour:"2-digit", hour12:false})) : 17;
+      let s = [...dia].reduce((a, c) => a + c.charCodeAt(0), 0); const az = () => (s = (s*16807) % 2147483647) / 2147483647;
+      for (const p of ["sala1","sala2"]){ placas[p] = [];
+        for (let h = 9; h <= hFin; h++){ const n = Math.max(0, (p === "sala1" ? 1.6 : 2.4) * (1 + Math.sin((h-9)/8*Math.PI)) * (.7 + az()*.6));
+          placas[p].push({h, lecturas:hoy && h === hFin ? 120 : 355 + Math.round(az()*5), personas:+n.toFixed(2), personas_max:Math.ceil(n + 1 + az()*2),
+            llegadas:Math.round(n*9 + az()*6), ruido_db:+(44 + n*3.4 + az()*2).toFixed(1), ruido_pico:+(60 + n*4 + az()*8).toFixed(1)}); } }
+      return {dia, zona:"America/Lima", placas}; },
     ver_foto({placa}){ return {placa, hora:ahora() + Math.random(), edad_ms:300 + Math.round(Math.random()*400), jpeg:fotoDemo(placa)}; },
     mapa({placa}){ const rej = Array.from({length:12}, () => Array(16).fill(0)); let total = 0;
       let s = placa === "sala1" ? 7 : 13; const az = () => (s = (s*16807) % 2147483647) / 2147483647;
@@ -417,16 +576,17 @@ const nivelRuido = db => db < 55 ? ["var(--bien)","tranquilo"] : db < 70 ? ["var
 function wifi(rssi){ if (rssi == null) return "—"; const b = rssi > -55 ? 4 : rssi > -65 ? 3 : rssi > -75 ? 2 : 1;
   return `<span class="wifi" aria-hidden="true">${[5,8,11,14].map((h,i)=>`<i class="${i<b?"si":""}" style="height:${h}px"></i>`).join("")}</span>${rssi} dBm`; }
 const chip = (v, si, no) => v == null ? `<span class="estado gris">—</span>` : `<span class="estado ${v?"ok":"mal"}"><span class="punto"></span>${v?si:no}</span>`;
+const ICO_ESTADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 10.5h5v3h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg>';
 const ICO_HIST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>';
+const ICO_STATS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg>';
 const ICO_VIVO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>';
 const ICO_MAPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>';
 
 // ---- vista Cámaras ----
 function pintarPlacas(){
   const e = ultimoEstado; if (!e) return;
-  const f = $("filtro").value.trim().toLowerCase();
   const delPiso = e.placas.filter(p => info(p.placa).piso === piso);
-  const lista = delPiso.filter(p => (p.placa + " " + info(p.placa).nombre).toLowerCase().includes(f));
+  const lista = delPiso;
   const enLinea = delPiso.filter(p => p.en_linea).length;
   const total = delPiso.filter(p => p.en_linea).reduce((a,p) => a + p.personas, 0);
   const dbs = delPiso.filter(p => p.en_linea).map(p => p.ruido_db);
@@ -446,16 +606,15 @@ function pintarPlacas(){
       <td><div class="barra n"><i style="--p:${pct}%;--c:${c}"></i>${p.ruido_db.toFixed(1)} dB</div><div class="sub2">Leq ${p.ruido_leq?.toFixed(1) ?? "—"} · pico ${p.ruido_pico?.toFixed(1) ?? "—"}</div></td>
       <td class="n">${wifi(p.rssi)}</td>
       <td class="n">${fmtHace(p.hace_seg)}<div class="sub2">encendida ${fmtDur(p.uptime_s)}</div></td>
-      <td><div class="acciones"><button title="En vivo" aria-label="Ver en vivo ${esc(info(p.placa).nombre)}" data-ir="envivo" data-p="${esc(p.placa)}">${ICO_VIVO}</button><button title="Historial" aria-label="Historial de ${esc(info(p.placa).nombre)}" data-ir="historial">${ICO_HIST}</button><button title="Mapa de calor" aria-label="Mapa de ${esc(info(p.placa).nombre)}" data-ir="mapa" data-p="${esc(p.placa)}">${ICO_MAPA}</button></div></td>
-    </tr>`; }).join("") : `<tr><td colspan="7" class="vacio">${delPiso.length ? "Ninguna cámara coincide con la búsqueda." : e.placas.length ? `Todavía no hay cámaras en el piso ${piso}. Cuando instales una, agrégala en CAMARAS dentro de index.html.` : "Todavía no llega ninguna lectura. Enciende una ESP32 y aparecerá aquí en unos segundos."}</td></tr>`;
+      <td><div class="acciones"><button title="Estado del dispositivo" aria-label="Estado de ${esc(info(p.placa).nombre)}" data-ir="estado" data-p="${esc(p.placa)}">${ICO_ESTADO}</button><button title="Estadísticas" aria-label="Estadísticas de ${esc(info(p.placa).nombre)}" data-ir="estadisticas" data-p="${esc(p.placa)}">${ICO_STATS}</button><button title="En vivo" aria-label="Ver en vivo ${esc(info(p.placa).nombre)}" data-ir="envivo" data-p="${esc(p.placa)}">${ICO_VIVO}</button><button title="Historial" aria-label="Historial de ${esc(info(p.placa).nombre)}" data-ir="historial">${ICO_HIST}</button><button title="Mapa de calor" aria-label="Mapa de ${esc(info(p.placa).nombre)}" data-ir="mapa" data-p="${esc(p.placa)}">${ICO_MAPA}</button></div></td>
+    </tr>`; }).join("") : `<tr><td colspan="7" class="vacio">${e.placas.length ? `Todavía no hay cámaras en el piso ${piso}. Cuando instales una, agrégala en CAMARAS dentro de index.html.` : "Todavía no llega ninguna lectura. Enciende una ESP32 y aparecerá aquí en unos segundos."}</td></tr>`;
 }
-$("filtro").addEventListener("input", pintarPlacas);
 $("filas").addEventListener("click", ev => { const b = ev.target.closest("button[data-ir]"); if (!b) return;
-  if (b.dataset.p){ placaMapa = b.dataset.p; placaVivo = b.dataset.p; } location.hash = b.dataset.ir; });
+  if (b.dataset.p){ placaMapa = b.dataset.p; placaVivo = b.dataset.p; placaStats = b.dataset.p; if (placaEstado !== b.dataset.p){ placaEstado = b.dataset.p; edEventos = null; } } location.hash = b.dataset.ir; });
 
 async function actualizarEstado(){
   try{
-    ultimoEstado = await api("estado");
+    ultimoEstado = await api("estado"); stRecibido = Date.now();
     nombres = ultimoEstado.placas.map(p => p.placa);
     $("reloj").textContent = "Actualizado " + new Date(ultimoEstado.hora_servidor*1000).toLocaleTimeString("es-PE");
     const n = ultimoEstado.placas.filter(p => p.en_linea).length;
@@ -463,6 +622,8 @@ async function actualizarEstado(){
     $("pildora").className = "pild" + (modoDemo ? " demo" : "");
     $("pildoraTxt").textContent = modoDemo ? "Vista de ejemplo · datos simulados" : `${n} de ${nombres.length} cámaras en línea`;
     pintarPlacas();
+    if (location.hash === "#estadisticas"){ pintarSelStats(); pintarStats(); }
+    if (location.hash === "#estado"){ pintarSelEstado(); if (!edEventos || Date.now() - edPedido > 60000) cargarEventos(); pintarEstadoDisp(); }
   }catch(e){
     $("reloj").textContent = "Sin conexión con Supabase. Reintentando…";
     $("pildora").className = "pild demo"; $("pildoraTxt").textContent = "Sin conexión";
@@ -526,6 +687,290 @@ async function actualizarMapa(){
 }
 $("selPlaca").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; placaMapa = b.dataset.p; actualizarMapa(); });
 
+// ---- vista Estadísticas (watchdog) ----
+// La cámara reporta cada 10 s: cuántos pulsos mandó al NE555 y hace cuántos ms fue el último.
+// Entre reportes la página estima el tiempo (el pulso sale cada latido_cada_ms si latido_ok).
+let placaStats = null, stRecibido = 0, stUltPulsoVisto = -1;
+function pintarSelStats(){
+  const delPiso = nombres.filter(n => info(n).piso === piso);
+  if (!delPiso.includes(placaStats)) placaStats = delPiso[0] || null;
+  $("selStats").innerHTML = delPiso.map(n => `<button class="btn ${n===placaStats?"on":""}" data-p="${esc(n)}">${esc(info(n).nombre)}</button>`).join("");
+}
+$("selStats").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+  placaStats = b.dataset.p; stUltPulsoVisto = -1; pintarSelStats(); pintarStats(); });
+const fmtSeg = ms => ms < 10000 ? (ms/1000).toFixed(1).replace(".", ",") + " s" : Math.round(ms/1000) + " s";
+function pintarStats(){
+  if (location.hash !== "#estadisticas" || !ultimoEstado) return;
+  const p = ultimoEstado.placas.find(x => x.placa === placaStats);
+  const aviso = $("stAviso"), cor = $("stCorazon");
+  if (!p){ aviso.className = "aviso-st gris"; aviso.textContent = placaStats ? "Esta cámara todavía no ha reportado." : `Todavía no hay cámaras en el piso ${piso}.`; return; }
+  const viejo = (p.hace_seg ?? 0) * 1000 + (Date.now() - stRecibido);   // ms desde que la placa armó el reporte
+  const cada = p.latido_cada_ms || 5000, corte = (p.corte_seg || 29) * 1000;
+  const tiene = p.latidos != null && p.ms_ultimo_latido != null;
+  const lista = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+  const si = (v, a, b) => v == null ? "—" : v ? `<b style="color:var(--bien)">${a}</b>` : `<b style="color:var(--mal)">${b}</b>`;
+  $("stLista").innerHTML =
+    lista("Cámara", esc(info(p.placa).nombre) + ` <span style="color:var(--tenue)">(${esc(p.placa)})</span>`) +
+    lista("Reporte", p.en_linea ? `en línea · ${fmtHace(Math.round(viejo/1000))}` : `<b style="color:var(--mal)">sin señal · ${fmtHace(Math.round(viejo/1000))}</b>`) +
+    lista("IA y micrófono", si(p.latido_ok, "funcionando", "colgados: no sale el pulso")) +
+    lista("Watchdog (PCF8574 + NE555)", si(p.watchdog, "activo", "apagado o PCF8574 sin respuesta")) +
+    lista("Este arranque", p.corte_wdt ? '<b style="color:var(--mal)">por corte del watchdog</b>' : "normal") +
+    lista("Encendida", fmtDur(p.uptime_s)) +
+    lista("Reinicios totales", p.reinicios ?? "—") +
+    lista("Memoria interna libre", p.heap_libre != null ? Math.round(p.heap_libre/1024) + " KB" : "—");
+  $("stCortes").textContent = p.cortes_wdt ?? "—";
+  $("stCortesSub").textContent = p.cortes_wdt == null ? "actualiza el firmware" : p.corte_wdt ? "el último arranque fue por watchdog" : "el último arranque fue normal";
+  if (!tiene){
+    aviso.className = "aviso-st gris"; aviso.textContent = "Esta cámara tiene el firmware anterior: sube el nuevo sueno.cpp y envio.cpp para ver los pulsos.";
+    $("stUltimo").textContent = "—"; $("stPulsos").textContent = p.latidos ?? "—"; cor.className = "corazon gris"; $("stEcg").innerHTML = ""; return;
+  }
+  // tiempo desde el último pulso, ahora
+  const desdeReal = p.ms_ultimo_latido + viejo;
+  let desde, pulsos = p.latidos, estimado = false;
+  if (p.latido_ok && p.en_linea){
+    const extra = Math.floor(desdeReal / cada); pulsos += extra; desde = desdeReal % cada; estimado = extra > 0;
+  } else desde = desdeReal;
+  const restante = corte - desde;
+  $("stUltimo").textContent = fmtSeg(desde);
+  $("stUltimoSub").textContent = "desde el último pulso · uno cada " + cada/1000 + " s";
+  $("stPulsos").textContent = pulsos.toLocaleString("es-PE");
+  $("stPulsosSub").textContent = estimado ? `≈ estimado (último reporte: ${p.latidos.toLocaleString("es-PE")})` : "desde que encendió";
+  if (pulsos !== stUltPulsoVisto && stUltPulsoVisto !== -1 && p.latido_ok){ cor.classList.remove("late"); void cor.offsetWidth; cor.classList.add("late"); }
+  stUltPulsoVisto = pulsos;
+  const ok = p.latido_ok && p.en_linea && desde < cada * 2;
+  cor.className = "corazon " + (ok ? "" : p.en_linea ? "mal" : "gris") + (cor.classList.contains("late") ? " late" : "");
+  const pct = Math.min(100, desde / corte * 100);
+  const col = restante < 10000 ? "var(--mal)" : desde > cada * 1.5 ? "var(--aviso)" : "var(--bien)";
+  $("stBarra").style.cssText = `--p:${pct}%;--c:${col}`;
+  $("stCorteTxt").textContent = `corte a los ${corte/1000} s`;
+  $("stCuentaTxt").textContent = restante > 0 ? `faltan ${fmtSeg(restante)} para el corte` : "debería haberse reiniciado";
+  if (!p.en_linea){
+    aviso.className = "aviso-st mal";
+    aviso.textContent = restante > 0 ? `La cámara no reporta hace ${fmtHace(Math.round(viejo/1000)).replace("hace ","")}. Si sigue sin pulso, el watchdog la reinicia en ~${Math.ceil(restante/1000)} s.`
+                                     : `La cámara no reporta hace ${fmtHace(Math.round(viejo/1000)).replace("hace ","")}: el watchdog ya debería haberla reiniciado. Si no vuelve, revisa la alimentación o el WiFi.`;
+  } else if (!p.latido_ok){
+    aviso.className = "aviso-st mal"; aviso.textContent = `¡Sin pulso! La IA o el micrófono se colgaron. El NE555 reiniciará la placa en ~${Math.max(0, Math.ceil(restante/1000))} s.`;
+  } else if (!p.watchdog){
+    aviso.className = "aviso-st mal"; aviso.textContent = "La placa está bien, pero el watchdog no está activo (el PCF8574 no responde o USAR_WATCHDOG = 0).";
+  } else { aviso.className = "aviso-st ok"; aviso.textContent = `Latiendo bien: un pulso cada ${cada/1000} s. El watchdog solo corta si pasan ${corte/1000} s sin pulso.`; }
+  // ECG: últimos 60 s, marcas en cada pulso
+  const W = 560, H = 110, base = 78, ahora = Date.now(), t0 = ahora - 60000, X = t => (t - t0) / 60000 * W;
+  const ult = ahora - desde, marcas = [];
+  for (let t = ult; t > t0 - cada; t -= cada) marcas.push(t);
+  let d = `M0 ${base}`;
+  for (const t of marcas.slice().reverse()){ const x = X(t); if (x < 0) continue;
+    d += ` L${(x-6).toFixed(1)} ${base} L${(x-3).toFixed(1)} ${base+8} L${x.toFixed(1)} ${base-56} L${(x+3).toFixed(1)} ${base+12} L${(x+7).toFixed(1)} ${base}`; }
+  d += ` L${W} ${base}`;
+  let g = "";
+  for (let k = 0; k <= 6; k++){ const x = k / 6 * W; g += `<line x1="${x}" x2="${x}" y1="6" y2="${base+18}" stroke="var(--rejilla)"/><text x="${Math.min(W-4, Math.max(4, x))}" y="${H-2}" text-anchor="${k==0?"start":k==6?"end":"middle"}">${k==6?"ahora":"-"+(60-k*10)+" s"}</text>`; }
+  const colEcg = ok ? "var(--bien)" : "var(--mal)";
+  $("stEcg").innerHTML = g + `<path d="${d}" fill="none" stroke="${colEcg}" stroke-width="2" stroke-linejoin="round"/>` +
+    (marcas.length ? `<circle cx="${X(marcas[0])}" cy="${base-56}" r="3.5" fill="${colEcg}"/>` : "");
+}
+setInterval(() => { if (location.hash === "#estadisticas" && $("login").hidden) pintarStats(); }, 250);
+
+
+// ---- vista Estado del dispositivo ----
+// Lo de "ahora" sale del último reporte (estado). El registro de reinicios y ratos sin señal
+// sale de eventos_dispositivo() (estado-dispositivo.sql); si falta, se avisa y se muestra lo que se pueda.
+let placaEstado = null, edDias = 7, edFiltro = "todo", edEventos = null, edError = null, edPidiendo = false, edPedido = 0;
+const fmtFechaHora = s => new Date(s*1000).toLocaleString("es-PE", {timeZone:"America/Lima", weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
+const fmtHoraSeg = s => new Date(s*1000).toLocaleTimeString("es-PE", {timeZone:"America/Lima", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
+const fmtDia = s => new Date(s*1000).toLocaleDateString("es-PE", {timeZone:"America/Lima", weekday:"long", day:"numeric", month:"long"});
+const mismoDia = (a, b) => new Date(a*1000).toLocaleDateString("en-CA", {timeZone:"America/Lima"}) === new Date(b*1000).toLocaleDateString("en-CA", {timeZone:"America/Lima"});
+function calidadWifi(rssi){ if (rssi == null) return "—"; return rssi > -55 ? "excelente" : rssi > -65 ? "buena" : rssi > -75 ? "regular" : "débil, puede cortarse"; }
+// hora_placa viene como "2026-12-12 20:01:05" (hora de Perú, UTC-5)
+const relojAEpoch = t => { const v = Date.parse(String(t).replace(" ", "T") + "-05:00"); return isNaN(v) ? null : v/1000; };
+function pintarSelEstado(){
+  const delPiso = nombres.filter(n => info(n).piso === piso);
+  if (!delPiso.includes(placaEstado)){ placaEstado = delPiso[0] || null; edEventos = null; }
+  $("selEstado").innerHTML = delPiso.map(n => `<button class="btn ${n===placaEstado?"on":""}" data-p="${esc(n)}">${esc(info(n).nombre)}</button>`).join("");
+}
+$("selEstado").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+  placaEstado = b.dataset.p; edEventos = null; pintarSelEstado(); pintarEstadoDisp(); cargarEventos(); });
+$("edDias").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; edDias = +b.dataset.d;
+  [...$("edDias").children].forEach(x => x.classList.toggle("on", x === b)); edEventos = null; pintarRegistro(); cargarEventos(); });
+$("edFiltro").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; edFiltro = b.dataset.f;
+  [...$("edFiltro").children].forEach(x => x.classList.toggle("on", x === b)); pintarRegistro(); });
+async function cargarEventos(){
+  if (!placaEstado || edPidiendo) return; edPidiendo = true; const p = placaEstado, d = edDias;
+  try { edEventos = await api("eventos_dispositivo", {placa: p, dias: d}); edError = null; edPedido = Date.now(); }
+  catch(e){ edEventos = null; edError = String(e.message || e); }
+  finally { edPidiendo = false; }
+  if (p === placaEstado && d === edDias){ pintarEstadoDisp(); } else cargarEventos();
+}
+// arranque por watchdog que se ve en el reporte actual (sirve aunque falte el SQL nuevo)
+const arranqueActual = p => p.uptime_s != null ? (p.hora - p.uptime_s) : null;
+function pintarEstadoDisp(){
+  if (location.hash !== "#estado" || !ultimoEstado) return;
+  const p = ultimoEstado.placas.find(x => x.placa === placaEstado);
+  const aviso = $("edAviso");
+  if (!p){ aviso.className = "aviso-st gris"; aviso.textContent = placaEstado ? "Esta cámara todavía no ha reportado." : `Todavía no hay cámaras en el piso ${piso}.`;
+    $("edLista").innerHTML = ""; $("edRegistro").innerHTML = ""; ["edWdtHora","edWdtTotal","edDesde"].forEach(i => $(i).textContent = "—"); return; }
+  const lista = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+  const si = (v, a, b) => v == null ? "—" : v ? `<b style="color:var(--bien)">${a}</b>` : `<b style="color:var(--mal)">${b}</b>`;
+  // --- reloj DS3231 frente a la hora real ---
+  let reloj = "sin reloj (el DS3231 no responde)";
+  if (p.hora_placa){
+    const ep = relojAEpoch(p.hora_placa), dif = ep == null ? null : Math.round(ep - p.hora);
+    reloj = `<b>${esc(p.hora_placa.slice(11, 19))}</b> <span style="color:var(--tenue)">${esc(p.hora_placa.slice(8,10) + "/" + p.hora_placa.slice(5,7) + "/" + p.hora_placa.slice(0,4))}</span>`;
+    if (dif != null) reloj += Math.abs(dif) <= 5 ? ` · <span style="color:var(--bien)">en hora</span>`
+      : ` · <b style="color:${Math.abs(dif) > 120 ? "var(--mal)" : "var(--aviso)"}">${dif > 0 ? "adelantado" : "atrasado"} ${fmtDur(Math.abs(dif)) === "0 min" ? Math.abs(dif) + " s" : fmtDur(Math.abs(dif))}</b>`;
+  }
+  const arranque = arranqueActual(p);
+  $("edLista").innerHTML =
+    lista("Conexión", p.en_linea ? `<b style="color:var(--bien)">en línea</b> · último reporte ${fmtHace(p.hace_seg)}` : `<b style="color:var(--mal)">sin señal</b> · último reporte ${fmtHace(p.hace_seg)}`) +
+    lista("WiFi", p.rssi != null ? `${wifi(p.rssi)} · ${calidadWifi(p.rssi)}` : "—") +
+    lista("Tiempo encendida", fmtDur(p.uptime_s)) +
+    lista("Hora del reloj", reloj) +
+    lista("Horario del museo", p.abierto == null ? "—" : p.abierto ? "abierto (trabajando)" : "cerrado (se va a dormir)") +
+    lista("IA y micrófono", si(p.latido_ok, "funcionando", "colgados: no sale el pulso")) +
+    lista("Watchdog", si(p.watchdog, "activo, vigilando", "apagado o PCF8574 sin respuesta")) +
+    lista("Este arranque", p.corte_wdt ? '<b style="color:var(--mal)">por el watchdog</b>' : "normal") +
+    lista("Reinicios totales", p.reinicios ?? "—") +
+    lista("Memoria libre", p.heap_libre != null ? Math.round(p.heap_libre/1024) + " KB" : "—");
+  // --- tarjetas ---
+  $("edDesde").textContent = arranque ? fmtHoraSeg(arranque) : "—";
+  $("edDesdeSub").textContent = arranque ? (mismoDia(arranque, ultimoEstado.hora_servidor) ? "hoy" : fmtDia(arranque)) + ` · hace ${fmtDur(p.uptime_s)}` : "—";
+  $("edWdtTotal").textContent = p.cortes_wdt ?? "—";
+  $("edWdtTotalSub").textContent = p.cortes_wdt == null ? "actualiza el firmware" : `de ${p.reinicios ?? "—"} reinicios en total (contados por la ESP32)`;
+  const wdts = edEventos ? edEventos.reinicios.filter(r => r.tipo === "watchdog") : [];
+  let ultWdt = wdts.length ? wdts[0].hora : null;
+  if (p.corte_wdt && arranque && (!ultWdt || arranque - ultWdt > 60)) ultWdt = arranque;
+  if (ultWdt){
+    $("edWdtHora").textContent = fmtHoraSeg(ultWdt);
+    $("edWdtSub").textContent = (mismoDia(ultWdt, ultimoEstado.hora_servidor) ? "hoy" : fmtDia(ultWdt)) + ` · hace ${fmtDur(ultimoEstado.hora_servidor - ultWdt)}`;
+  } else {
+    $("edWdtHora").textContent = "Ninguno";
+    $("edWdtSub").textContent = edEventos ? `en ${edDias === 1 ? "las últimas 24 h" : "los últimos " + edDias + " días"}` : "registrado todavía";
+  }
+  // --- aviso de arriba ---
+  if (!p.en_linea){ aviso.className = "aviso-st mal"; aviso.textContent = `La cámara no reporta ${fmtHace(p.hace_seg)}. Si se colgó, el watchdog la reinicia sola en menos de un minuto; si sigue así, revisa la luz o el WiFi.`; }
+  else if (p.corte_wdt){ aviso.className = "aviso-st mal"; aviso.textContent = `Ojo: la cámara se reinició por el watchdog a las ${fmtHoraSeg(arranque)} (algo se había colgado). Ya está funcionando otra vez.`; }
+  else if (!p.watchdog){ aviso.className = "aviso-st mal"; aviso.textContent = "La cámara funciona, pero el watchdog no está activo: si se cuelga no se reiniciará sola."; }
+  else if (p.latido_ok === false){ aviso.className = "aviso-st mal"; aviso.textContent = "La IA o el micrófono no responden. Si no se recupera, el watchdog la reiniciará en unos segundos."; }
+  else { aviso.className = "aviso-st ok"; aviso.textContent = `Todo bien: en línea, WiFi ${calidadWifi(p.rssi)} y el watchdog vigilando.`; }
+  pintarRegistro();
+}
+function pintarRegistro(){
+  const ul = $("edRegistro");
+  if (!edEventos){
+    if (edError){
+      ul.innerHTML = /404|PGRST|HTTP 4/.test(edError)
+        ? `<li class="vacio">Para guardar la hora de cada reinicio falta correr <b>estado-dispositivo.sql</b> en Supabase (SQL Editor → Run). Mientras tanto solo se ve el arranque actual, arriba.</li>`
+        : `<li class="vacio">No se pudo leer el registro (${esc(edError)}). Reintentando…</li>`;
+    } else ul.innerHTML = `<li class="vacio">Cargando…</li>`;
+    return;
+  }
+  // se juntan reinicios y ratos sin señal; un "despertar" pegado al final de un rato sin señal = durmió de noche
+  const despiertos = edEventos.reinicios.filter(r => r.tipo === "despertar");
+  const items = [];
+  for (const g of edEventos.sin_senal){
+    const desp = despiertos.find(r => r.hora >= g.desde - 120 && r.hora <= g.hasta + 120);
+    if (desp) desp.usado = true;
+    items.push({t: g.hasta, clase: desp ? "dormir" : "corte", titulo: desp ? "Durmió (museo cerrado)" : `Sin señal ${fmtDur(g.seg) === "0 min" ? g.seg + " s" : fmtDur(g.seg)}`,
+      det: `de ${fmtFechaHora(g.desde)} a ${mismoDia(g.desde, g.hasta) ? fmtHoraSeg(g.hasta) : fmtFechaHora(g.hasta)}` + (desp ? " · despertó con la alarma del reloj" : " · no llegó ningún reporte (luz, WiFi o internet)")});
+  }
+  for (const r of edEventos.reinicios){
+    if (r.usado) continue;
+    const antes = r.antes_s != null ? ` · antes llevaba ${fmtDur(r.antes_s)} encendida` : "";
+    const rel = r.hora_placa ? ` · reloj DS3231: ${esc(r.hora_placa.slice(11,19))}` : "";
+    if (r.tipo === "watchdog") items.push({t: r.hora, clase: "wdt", titulo: "Reinicio por watchdog", det: `${fmtFechaHora(r.hora)}${antes}${rel} · algo se colgó y el NE555 la reinició`});
+    else if (r.tipo === "despertar") items.push({t: r.hora, clase: "dormir", titulo: "Despertó (horario)", det: `${fmtFechaHora(r.hora)}${rel}`});
+    else items.push({t: r.hora, clase: "normal", titulo: "Reinicio normal", det: `${fmtFechaHora(r.hora)}${antes}${rel} · se encendió, se fue la luz o se presionó reset`});
+  }
+  const lista = items.filter(i => edFiltro === "todo" || i.clase === "wdt").sort((a, b) => b.t - a.t);
+  const rango = edDias === 1 ? "las últimas 24 h" : `los últimos ${edDias} días`;
+  $("edRegSub").textContent = `Cuándo se reinició la cámara y cuándo dejó de reportar, en ${rango}. Horas de Perú.`;
+  ul.innerHTML = lista.length ? lista.slice(0, 60).map(i => `<li class="${i.clase}"><i></i><div><b>${i.titulo}</b><small>${i.det}</small></div></li>`).join("")
+    : `<li class="vacio">${edFiltro === "watchdog" ? `Ningún reinicio por watchdog en ${rango}.` : `Sin reinicios ni cortes en ${rango}.`}</li>`;
+}
+
+// ---- vista Resumen del día ----
+let rsDia = null, rsDatos = null;
+const hoyLima = () => new Date().toLocaleDateString("en-CA", {timeZone:"America/Lima"});
+const diaMenos = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
+const fmtDiaIso = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("es-PE", {timeZone:"UTC", weekday:"long", day:"numeric", month:"long"});
+const rangoHora = h => `${String(h).padStart(2,"0")}:00 – ${String((h+1)%24).padStart(2,"0")}:00`;
+const num1 = v => v == null ? "—" : (+v).toLocaleString("es-PE", {maximumFractionDigits:1});
+// junta las cámaras del piso: por hora, personas promedio se suman (gente a la vez en el piso), ruido se promedia
+function resumenPiso(d){
+  const camaras = Object.keys(d.placas).filter(n => info(n).piso === piso);
+  const horas = {};
+  for (const n of camaras) for (const r of d.placas[n]){
+    const h = horas[r.h] || (horas[r.h] = {h:r.h, personas:0, personas_max:0, llegadas:0, ruidoSum:0, lecturas:0, ruido_pico:null});
+    h.personas += +r.personas; h.personas_max += r.personas_max; h.llegadas += +r.llegadas;
+    h.ruidoSum += r.ruido_db * r.lecturas; h.lecturas += r.lecturas; h.ruido_pico = Math.max(h.ruido_pico ?? -1, +r.ruido_pico);
+  }
+  const lista = Object.values(horas).sort((a, b) => a.h - b.h).map(h => ({...h, ruido_db: h.lecturas ? h.ruidoSum / h.lecturas : null}));
+  return {camaras, horas: lista};
+}
+function graficaBarras(svg, horas, campo, colorDe, linea){
+  const W = 560, H = 200, iz = 36, de = 10, ar = 12, ab = 26;
+  if (!horas.length){ svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle">Sin lecturas este día</text>`; return; }
+  const h0 = Math.min(...horas.map(h => h.h)), h1 = Math.max(...horas.map(h => h.h)), nH = h1 - h0 + 1;
+  const vals = horas.map(h => h[campo]).concat(linea ? horas.map(h => h[linea]) : []);
+  const piso0 = campo === "ruido_db" ? Math.max(0, Math.floor((Math.min(...vals) - 5) / 10) * 10) : 0;
+  let y1 = Math.max(piso0 + 1, ...vals); y1 = campo === "ruido_db" ? Math.ceil(y1 / 10) * 10 : Math.ceil(y1);
+  const ancho = (W - iz - de) / nH, Y = v => H - ab - (v - piso0) / (y1 - piso0) * (H - ar - ab);
+  let s = "";
+  for (let k = 0; k <= 4; k++){ const v = piso0 + (y1 - piso0) * k / 4; s += `<line x1="${iz}" x2="${W-de}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rejilla)"/><text x="${iz-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v*10)/10}</text>`; }
+  const paso = nH > 12 ? 2 : 1;
+  for (let h = h0; h <= h1; h++) if ((h - h0) % paso === 0) s += `<text x="${iz + (h - h0 + .5) * ancho}" y="${H-8}" text-anchor="middle">${h}h</text>`;
+  for (const r of horas){ const x = iz + (r.h - h0) * ancho, v = r[campo];
+    s += `<rect x="${(x + ancho*.15).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(ancho*.7).toFixed(1)}" height="${Math.max(1, Y(piso0) - Y(v)).toFixed(1)}" rx="3" fill="${colorDe(v)}"><title>${rangoHora(r.h)}: ${num1(v)}${campo === "ruido_db" ? " dB" : " personas"}</title></rect>`; }
+  if (linea){ const d = horas.map((r, j) => (j ? "L" : "M") + (iz + (r.h - h0 + .5) * ancho).toFixed(1) + " " + Y(r[linea]).toFixed(1)).join(" ");
+    s += `<path d="${d}" fill="none" stroke="var(--serie2)" stroke-width="2" stroke-linejoin="round"/>` + horas.map(r => `<circle cx="${(iz + (r.h - h0 + .5) * ancho).toFixed(1)}" cy="${Y(r[linea]).toFixed(1)}" r="3" fill="var(--serie2)"><title>${rangoHora(r.h)}: máximo ${r[linea]}</title></circle>`).join(""); }
+  svg.innerHTML = s;
+}
+function pintarResumen(){
+  const d = rsDatos; if (!d) return;
+  const {camaras, horas} = resumenPiso(d);
+  $("rsTitulo").textContent = (rsDia === hoyLima() ? "Resumen de hoy" : "Resumen del " + fmtDiaIso(rsDia)) + ` · Piso ${piso}`;
+  const llegadas = horas.reduce((a, h) => a + h.llegadas, 0), lect = horas.reduce((a, h) => a + h.lecturas, 0);
+  const pico = horas.length ? horas.reduce((a, h) => h.personas > a.personas ? h : a) : null;
+  const maxVez = Math.max(0, ...camaras.flatMap(n => d.placas[n].map(r => r.personas_max)));
+  const ruido = lect ? horas.reduce((a, h) => a + h.ruidoSum, 0) / lect : null;
+  const ruidoMax = horas.length ? Math.max(...horas.map(h => h.ruido_pico)) : null;
+  $("rsKpis").innerHTML = `
+    <div class="kpi"><span>Llegadas estimadas</span><b>${horas.length ? llegadas.toLocaleString("es-PE") : "—"}</b><small>personas que aparecieron frente a las cámaras</small></div>
+    <div class="kpi"><span>Hora pico</span><b>${pico && pico.personas > 0 ? String(pico.h).padStart(2,"0") + ":00" : "—"}</b><small>${pico && pico.personas > 0 ? `${rangoHora(pico.h)} · ≈ ${num1(pico.personas)} personas a la vez` : "sin gente registrada"}</small></div>
+    <div class="kpi"><span>Máximo a la vez</span><b>${horas.length ? maxVez : "—"}</b><small>frente a una cámara</small></div>
+    <div class="kpi"><span>Ruido promedio</span><b>${ruido != null ? num1(ruido) + " <small>dB</small>" : "—"}</b><small>${ruido != null ? nivelRuido(ruido)[1] + ` · lo más fuerte ${num1(ruidoMax)} dB` : "sin datos"}</small></div>`;
+  graficaBarras($("rsGPersonas"), horas, "personas", () => "var(--serie1)", "personas_max");
+  graficaBarras($("rsGRuido"), horas.filter(h => h.ruido_db != null), "ruido_db", v => nivelRuido(v)[0]);
+  $("rsCamaras").innerHTML = camaras.length ? camaras.map(n => { const rs = d.placas[n], l = rs.reduce((a, r) => a + r.lecturas, 0);
+      const pk = rs.reduce((a, r) => +r.personas > +a.personas ? r : a);
+      return `<tr><td><div class="alias"><span class="punto" style="display:inline-block;background:${color(n)};margin-right:8px"></span>${esc(info(n).nombre)}<small>${esc(n)}</small></div></td>
+        <td class="n">${rs.reduce((a, r) => a + +r.llegadas, 0)}</td><td class="n">${Math.max(...rs.map(r => r.personas_max))}</td>
+        <td class="n">${+pk.personas > 0 ? rangoHora(pk.h) : "—"}</td>
+        <td class="n">${num1(rs.reduce((a, r) => a + r.ruido_db * r.lecturas, 0) / l)} dB</td><td class="n">${num1(Math.max(...rs.map(r => +r.ruido_pico)))} dB</td>
+        <td class="n">${fmtDur(l * 10)}<div class="sub2">${l.toLocaleString("es-PE")} lecturas</div></td></tr>`; }).join("")
+    : `<tr><td colspan="7" class="vacio">Ninguna cámara del piso ${piso} mandó datos este día.</td></tr>`;
+}
+async function cargarResumen(){
+  if (!rsDia) rsDia = hoyLima();
+  $("rsFecha").value = rsDia; $("rsFecha").max = hoyLima();
+  [...$("rsDia").querySelectorAll("button[data-d]")].forEach(b => b.classList.toggle("on", diaMenos(hoyLima(), +b.dataset.d) === rsDia));
+  const pedido = rsDia;
+  try { const d = await api("resumen_dia", {dia: pedido}); if (pedido !== rsDia) return;
+    rsDatos = d; $("rsAviso").hidden = true; pintarResumen(); }
+  catch(e){ if (pedido !== rsDia) return; rsDatos = null; $("rsAviso").hidden = false; $("rsAviso").className = "aviso-st mal";
+    $("rsAviso").innerHTML = /404|PGRST|HTTP 4/.test(e.message) ? "Para ver el resumen falta correr <b>estado-dispositivo.sql</b> en Supabase (SQL Editor → Run)." : "No se pudo leer el resumen. Reintentando en un minuto…";
+    $("rsKpis").innerHTML = ""; $("rsCamaras").innerHTML = `<tr><td colspan="7" class="vacio">—</td></tr>`; $("rsGPersonas").innerHTML = ""; $("rsGRuido").innerHTML = ""; }
+}
+$("rsDia").addEventListener("click", ev => { const b = ev.target.closest("button[data-d]"); if (!b) return; rsDia = diaMenos(hoyLima(), +b.dataset.d); cargarResumen(); });
+$("rsFecha").addEventListener("change", () => { if ($("rsFecha").value){ rsDia = $("rsFecha").value; cargarResumen(); } });
+$("rsCsv").addEventListener("click", () => {
+  if (!rsDatos){ $("rsAviso").hidden = false; $("rsAviso").className = "aviso-st gris"; $("rsAviso").textContent = "Todavía no hay datos para descargar."; return; }
+  const filas = [["fecha","camara","placa","hora","lecturas","personas_promedio","personas_maximo","llegadas_estimadas","ruido_promedio_db","ruido_pico_db"]];
+  for (const n of Object.keys(rsDatos.placas).filter(n => info(n).piso === piso))
+    for (const r of rsDatos.placas[n]) filas.push([rsDatos.dia, info(n).nombre, n, rangoHora(r.h), r.lecturas, r.personas, r.personas_max, r.llegadas, r.ruido_db, r.ruido_pico]);
+  const csv = "﻿" + filas.map(f => f.map(v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(",")).join("\r\n");
+  const a = Object.assign(document.createElement("a"), {href: URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"})), download: `resumen-piso${piso}-${rsDatos.dia}.csv`});
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+
 // ---- vista En vivo ----
 // Pide la última imagen cada ~0,5 s SOLO mientras esta vista está abierta y la pestaña visible.
 // Cada pedido también le avisa a la cámara "sigo mirando" (si se deja de pedir, la cámara para en ~20 s).
@@ -581,19 +1026,24 @@ $("pisos").addEventListener("click", ev => { const b = ev.target.closest("button
   piso = +b.dataset.piso; try { localStorage.setItem("piso", piso); } catch(e) {}
   $("pisos").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
   pintarPlacas(); const v = location.hash.slice(1); if (v === "historial") actualizarHistorial(); if (v === "mapa") actualizarMapa();
+  if (v === "estadisticas"){ pintarSelStats(); pintarStats(); }
+  if (v === "estado"){ pintarSelEstado(); pintarEstadoDisp(); cargarEventos(); }
+  if (v === "resumen") pintarResumen();
   if (v === "envivo"){ pintarSelVivo(); reiniciarVivo("Conectando con la cámara…"); bucleVivo(); } });
 
-// ---- navegación (#dispositivos, #envivo, #historial, #mapa, #conexion) ----
+// ---- navegación (#dispositivos, #envivo, #estado, #estadisticas, #historial, #resumen, #mapa, #acerca) ----
 function mostrar(){
-  const v = (location.hash || "#dispositivos").slice(1), ok = ["dispositivos","envivo","historial","mapa","conexion"].includes(v) ? v : "dispositivos";
+  const v = (location.hash || "#dispositivos").slice(1), ok = ["dispositivos","envivo","estado","estadisticas","historial","resumen","mapa","acerca"].includes(v) ? v : "dispositivos";
   document.querySelectorAll("[data-vista]").forEach(s => s.hidden = s.dataset.vista !== ok);
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("activo", a.dataset.v === ok));
   if (ok === "historial") actualizarHistorial();
   if (ok === "mapa") actualizarMapa();
+  if (ok === "estadisticas"){ pintarSelStats(); stUltPulsoVisto = -1; pintarStats(); }
+  if (ok === "estado"){ pintarSelEstado(); pintarEstadoDisp(); cargarEventos(); }
+  if (ok === "resumen") cargarResumen();
   if (ok === "envivo"){ pintarSelVivo(); if (!vivoCorriendo) reiniciarVivo("Conectando con la cámara…"); bucleVivo(); }
 }
 addEventListener("hashchange", mostrar);
-$("urlApi").textContent = `POST ${SUPABASE_URL}/rest/v1/rpc/registrar`;
 
 let iniciado = false;
 function entrar(){
@@ -601,7 +1051,7 @@ function entrar(){
   actualizarEstado().then(mostrar);
   if (iniciado) return; iniciado = true;
   setInterval(() => { if ($("login").hidden) actualizarEstado(); }, 5000);
-  setInterval(() => { if (!$("login").hidden) return; const v = location.hash.slice(1); if (v === "historial") actualizarHistorial(); if (v === "mapa") actualizarMapa(); }, 60000);
+  setInterval(() => { if (!$("login").hidden) return; const v = location.hash.slice(1); if (v === "historial") actualizarHistorial(); if (v === "mapa") actualizarMapa(); if (v === "resumen" && (rsDia === hoyLima() || !rsDatos)) cargarResumen(); }, 60000);
 }
 mostrar();
 if (sesion) entrar(); else pedirLogin();
