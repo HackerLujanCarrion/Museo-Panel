@@ -391,7 +391,7 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
         <div class="grupo" id="mpRango"><button class="btn on" data-r="ahora">Ahora</button><button class="btn" data-r="0">Hoy</button><button class="btn" data-r="1">Ayer</button>
           <label class="fecha"><span class="oculto">Elegir día</span><input type="date" id="mpFecha"></label></div>
         <div class="grupo excel"><label class="fecha"><span class="oculto">Días para el Excel</span><select id="mpExcelDias"><option value="este">Este día</option><option value="7" selected>Últimos 7 días</option><option value="14">Últimos 14 días</option><option value="30">Últimos 30 días</option></select></label><button class="btn" id="mpExcel" title="Un archivo de Excel con el mapa de calor pintado, una hoja por día"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar Excel</button></div>
-        <div class="grupo" id="mpModo"><button class="btn on" data-m="ruido">Zona de la cámara</button><button class="btn" data-m="ambos">Ver también dónde estuvo la gente</button></div>
+        <div class="grupo" id="mpModo" hidden></div>
       </div>
       <div class="aviso-st gris" id="mpAviso" hidden></div>
       <div class="mapa-caja">
@@ -407,9 +407,7 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
           <p class="sub" id="mapaNota">Visto desde la cámara: abajo está la pared donde va la cámara y arriba el fondo de la sala.</p>
           <div class="cierre" id="mpCierre" hidden></div>
           <dl class="lista-st" id="mpResumen"></dl>
-          <h3 style="margin-top:18px">Días cerrados</h3>
-          <p class="sub">Se guardan solos cuando la cámara se va a dormir al cierre del museo.</p>
-          <ul class="dias" id="mpDias"><li class="vacio">—</li></ul>
+          <ul class="dias" id="mpDias" hidden></ul>
         </div>
       </div>
     </section>
@@ -827,8 +825,7 @@ function pintarPanelMapa(){
     lista("Zona con más gente", top ? zonaDe(top.f, top.k) : "nadie") +
     lista("Ruido promedio", s.ruido_prom != null ? `<b style="color:${nivelRuido(+s.ruido_prom)[0]}">${num1(s.ruido_prom)} dB</b> · ${nivelRuido(+s.ruido_prom)[1]}` : "—") +
     lista("Ruido más fuerte", s.ruido_max != null ? num1(s.ruido_max) + " dB" : "—") +
-    lista("Con gente / sin gente", `${s.ruido_con_gente != null ? num1(s.ruido_con_gente) + " dB" : "—"} / ${s.ruido_sin_gente != null ? num1(s.ruido_sin_gente) + " dB" : "—"}`) +
-    lista("Posiciones", (m.total ?? 0).toLocaleString("es-PE"));
+    "";
   $("mapaNota").textContent = mpRango === "ahora" ? "Zona de la cámara: abajo está la pared con la cámara. La mancha crece y se pone roja con más ruido; arriba a la izquierda, cuántas personas hay."
                                                  : "Ruido promedio del día alrededor de la cámara (la línea punteada es el pico) y cuántas personas hubo.";
 }
@@ -860,7 +857,7 @@ async function actualizarMapa(){
     } else return;
   }
   dibujarMapa(); pintarPanelMapa();
-  if (!mpViejo && (mpDiasDe !== placaMapa || !mpDias)){ mpDiasDe = placaMapa;
+  if (false){ mpDiasDe = placaMapa;
     try { mpDias = await api("resumenes_lista", {placa: placaMapa, dias: 30}); } catch(e){ mpDias = null; } }
   pintarDiasMapa();
 }
