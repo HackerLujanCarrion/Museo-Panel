@@ -198,6 +198,37 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
 .glosario{margin:6px 0 0;padding-left:18px;font-size:14px}
 .glosario li{margin-bottom:5px}
 
+/* ---------- zonas de interés, reportes y configuración ---------- */
+canvas.dibujable{cursor:default;touch-action:none}
+canvas.dibujable.dibujando{cursor:crosshair}
+.zona-form{display:grid;gap:8px;margin:0 0 14px;padding:12px;border:1px solid var(--acento);border-radius:var(--r-ctrl);background:var(--fila-hover)}
+.zona-form label{font-weight:600;font-size:13px}
+.zona-form input{width:100%;min-width:0;border:1px solid var(--borde);background:var(--campo);border-radius:var(--r-ctrl);padding:8px 10px}
+.zonas-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zonas-lista>li.vacio{padding:12px;font-size:13px;text-align:left}
+.zonas-lista .zi{border:1px solid var(--borde);border-radius:var(--r-ctrl);padding:9px 10px;display:grid;gap:6px;cursor:pointer;background:var(--superficie)}
+.zonas-lista .zi:hover{border-color:var(--acento)}
+.zonas-lista .zi.on{border-color:var(--acento);box-shadow:inset 3px 0 0 var(--acento);background:var(--fila-hover)}
+.zonas-lista .zi b{display:flex;align-items:center;gap:8px;font-size:14px}
+.zonas-lista .zi b i{width:12px;height:12px;border-radius:3px;flex:none}
+.zonas-lista .zi small{color:var(--tenue);font-size:12.5px}
+.zonas-lista .zi .grupo .btn{padding:3px 9px;font-size:12.5px}
+.zonas-lista .zi .btn.peligro{color:var(--mal)}
+.zonas-lista .zi .btn.peligro.confirmar{background:var(--mal);border-color:var(--mal);color:#fff}
+.escala.calor{background:linear-gradient(90deg,rgba(0,0,0,.04),var(--c1),var(--c2),var(--c3))}
+.fecha.rango{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--tenue)}
+.cfg-camaras{display:grid;gap:10px}
+.cfg-cam{border:1px solid var(--borde);border-radius:var(--r-ctrl);padding:12px;display:grid;gap:6px}
+.cfg-cam .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cfg-cam b{font-size:14px}
+.cfg-cam small{color:var(--tenue);font-size:12.5px}
+.cfg-cam .ok{color:var(--bien);font-weight:600}.cfg-cam .pend{color:var(--aviso);font-weight:600}
+.cfg-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--borde);font-size:14px}
+.cfg-fila:last-of-type{border-bottom:0}
+.cfg-cam select,.cfg-fila select{border:1px solid var(--borde);background:var(--campo);border-radius:var(--r-ctrl);padding:6px 10px;min-width:110px}
+td .per{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+td .per i{width:10px;height:10px;border-radius:50%}
+
 /* teléfono: el menú pasa a una barra de pestañas arriba */
 @media (max-width:820px){
   .marco{grid-template-columns:1fr;border-radius:0;margin-bottom:0}
@@ -254,6 +285,9 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
     <a href="#historial" data-v="historial"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg></span>Historial</a>
     <a href="#resumen" data-v="resumen"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Resumen</a>
     <a href="#mapa" data-v="mapa"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Mapa de calor</a>
+    <a href="#zonas" data-v="zonas"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="8" width="7" height="6" stroke-dasharray="2 2"/><circle cx="10.5" cy="11" r="1.2" fill="currentColor"/></svg></span>Zonas de interés</a>
+    <a href="#reportes" data-v="reportes"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reportes</a>
+    <a href="#ajustes" data-v="ajustes"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>Configuración</a>
     <a href="#acerca" data-v="acerca"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></span>Acerca del proyecto</a>
     <div class="sep"></div>
     <div class="pie">ESP32-S3 · INMP441<br>DS3231 · NE555</div>
@@ -412,6 +446,106 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
       </div>
     </section>
 
+    <!-- ZONAS DE INTERÉS (rúbrica: define zona de interés + mapa de calor de la zona) -->
+    <section data-vista="zonas" hidden>
+      <div class="titulo-vista"><h2>Zonas de interés</h2><div class="grupo" id="selZona"></div></div>
+      <div class="filtros">
+        <div class="grupo" id="zRango"><button class="btn on" data-r="0">Hoy</button><button class="btn" data-r="1">Ayer</button><button class="btn" data-r="7">Últimos 7 días</button><button class="btn" data-r="30">Últimos 30 días</button>
+          <label class="fecha"><span class="oculto">Elegir día</span><input type="date" id="zFecha"></label></div>
+        <div class="grupo"><button class="btn" id="zFoto" type="button" title="Pide una imagen a la cámara y la usa de fondo para dibujar las zonas"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2 2 0 0 1 5 6.5h2.6L9.2 4h5.6l1.6 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></svg>Usar foto de la cámara</button>
+          <button class="btn on" id="zNueva" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nueva zona</button></div>
+      </div>
+      <div class="aviso-st gris" id="zAviso" hidden></div>
+      <div class="mapa-caja">
+        <div>
+          <canvas id="zVista" class="dibujable" width="640" height="480" aria-label="Imagen de la cámara con las zonas de interés y el mapa de calor de toda la sala"></canvas>
+          <p class="nota" id="zAyuda">Cada rectángulo es una <b>zona de interés</b> (por ejemplo, frente a una obra). Las manchas de color muestran dónde estuvo la gente en el periodo elegido.</p>
+        </div>
+        <div class="panel">
+          <h3>Zonas de esta cámara</h3>
+          <p class="sub">Elige una para ver su mapa de calor.</p>
+          <form class="zona-form" id="zForm" hidden>
+            <label for="zNombre">Nombre de la zona</label>
+            <input id="zNombre" maxlength="40" required placeholder="Ej.: Vitrina de la carabela" autocomplete="off">
+            <div class="grupo"><button class="btn on" type="submit" id="zGuardar">Guardar zona</button><button class="btn" type="button" id="zCancelar">Cancelar</button></div>
+          </form>
+          <ul class="zonas-lista" id="zLista"><li class="vacio">Cargando…</li></ul>
+        </div>
+      </div>
+      <div id="zDetalle" hidden>
+        <h3 class="subtitulo" id="zTitulo">Mapa de calor de la zona</h3>
+        <div class="kpis" id="zKpis"></div>
+        <div class="dos">
+          <div class="panel">
+            <h3>Mapa de calor dentro de la zona</h3>
+            <p class="sub" id="zCalorSub">Más rojo = la gente pasó más tiempo en ese punto.</p>
+            <canvas id="zCalor" width="640" height="480" aria-label="Mapa de calor dentro de la zona de interés"></canvas>
+            <div class="escala calor"></div><div class="escala-t"><span>casi nadie</span><span>donde más tiempo estuvo la gente</span></div>
+          </div>
+          <div class="panel">
+            <h3>Personas en la zona por hora</h3>
+            <p class="sub">Barra: promedio a la vez · línea: máximo de esa hora</p>
+            <svg class="graf" id="zGHoras" viewBox="0 0 560 200"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTES DE VISITANTES (rúbrica: por hora, mañana y tarde) -->
+    <section data-vista="reportes" hidden>
+      <div class="titulo-vista"><h2 id="rpTitulo">Reportes de visitantes</h2><div class="grupo" id="rpCam"></div></div>
+      <div class="filtros">
+        <div class="grupo" id="rpRango"><button class="btn" data-r="hoy">Hoy</button><button class="btn" data-r="ayer">Ayer</button><button class="btn on" data-r="7">Últimos 7 días</button><button class="btn" data-r="mes">Este mes</button><button class="btn" data-r="30">Últimos 30 días</button></div>
+        <div class="grupo"><label class="fecha rango">Desde<input type="date" id="rpDesde"></label><label class="fecha rango">Hasta<input type="date" id="rpHasta"></label>
+          <button class="btn" id="rpExcel" type="button" title="Descarga el reporte en Excel: resumen, por día, por hora y detalle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar Excel</button></div>
+      </div>
+      <div class="aviso-st gris" id="rpAviso" hidden></div>
+      <div class="kpis" id="rpKpis"></div>
+      <div class="dos">
+        <div class="panel"><h3>Visitantes por hora</h3><p class="sub" id="rpSubHora">Suma de todo el periodo elegido</p><svg class="graf" id="rpGHora" viewBox="0 0 560 200"></svg>
+          <div class="leyenda"><span><span class="punto" style="background:var(--serie1)"></span>Mañana</span><span><span class="punto" style="background:var(--serie2)"></span>Tarde</span></div></div>
+        <div class="panel"><h3>Mañana y tarde por día</h3><p class="sub">Visitantes de cada día, separados por periodo</p><svg class="graf" id="rpGDia" viewBox="0 0 560 200"></svg>
+          <div class="leyenda"><span><span class="punto" style="background:var(--serie1)"></span>Mañana</span><span><span class="punto" style="background:var(--serie2)"></span>Tarde</span></div></div>
+      </div>
+      <h3 class="subtitulo">Por periodo del día</h3>
+      <div class="tabla-caja"><table>
+        <thead><tr><th>Periodo</th><th>Horario</th><th>Visitantes</th><th>% del total</th><th>Promedio a la vez</th><th>Máximo a la vez</th><th>Hora pico</th></tr></thead>
+        <tbody id="rpPeriodos"><tr><td colspan="7" class="vacio">—</td></tr></tbody></table></div>
+      <h3 class="subtitulo">Por día</h3>
+      <div class="tabla-caja"><table>
+        <thead><tr><th>Fecha</th><th>Mañana</th><th>Tarde</th><th>Total del día</th><th>Máximo a la vez</th><th>Hora pico</th></tr></thead>
+        <tbody id="rpDias"><tr><td colspan="6" class="vacio">—</td></tr></tbody></table></div>
+      <h3 class="subtitulo">Por hora</h3>
+      <div class="tabla-caja"><table>
+        <thead><tr><th>Hora</th><th>Periodo</th><th>Visitantes</th><th>Promedio por día</th><th>Promedio a la vez</th><th>Máximo a la vez</th></tr></thead>
+        <tbody id="rpHoras"><tr><td colspan="6" class="vacio">—</td></tr></tbody></table></div>
+      <p class="nota">Los <b>visitantes</b> son un estimado: se suma cada vez que el conteo de una cámara sube (si alguien sale y vuelve a entrar, cuenta dos veces). <b>Mañana</b> y <b>tarde</b> se cambian en <a href="#ajustes">Configuración</a>. Horas de Perú.</p>
+    </section>
+
+    <!-- CONFIGURACIÓN (rúbrica: frecuencia de actualización) -->
+    <section data-vista="ajustes" hidden>
+      <div class="titulo-vista"><h2>Configuración</h2><button class="btn on" id="cfgGuardar" type="button">Guardar cambios</button></div>
+      <div class="aviso-st gris" id="cfgAviso" hidden></div>
+      <div class="dos">
+        <div class="panel">
+          <h3>Frecuencia de envío de cada cámara</h3>
+          <p class="sub">Cada cuántos segundos la cámara manda el conteo, las posiciones (para el mapa de calor) y el ruido. Más seguido = mapa de calor con más detalle, pero gasta más del plan gratis de Supabase.</p>
+          <div class="cfg-camaras" id="cfgCamaras"><p class="vacio">Cargando…</p></div>
+        </div>
+        <div class="panel">
+          <h3>Actualización de este panel</h3>
+          <p class="sub">Cada cuánto esta página pide los datos nuevos a internet.</p>
+          <label class="cfg-fila"><span>Estado de las cámaras cada</span><select id="cfgPanel"></select></label>
+          <p class="sub" id="cfgPanelNota" style="margin-top:6px"></p>
+          <h3 style="margin-top:22px">Periodos del día (para los reportes)</h3>
+          <p class="sub">Así se separa la <b>mañana</b> de la <b>tarde</b> en Reportes. No cambia la hora en que la cámara se duerme (eso está en sueno.h).</p>
+          <label class="cfg-fila"><span>Abre a las</span><select id="cfgApertura"></select></label>
+          <label class="cfg-fila"><span>La tarde empieza a las</span><select id="cfgCorte"></select></label>
+          <label class="cfg-fila"><span>Cierra a las</span><select id="cfgCierre"></select></label>
+        </div>
+      </div>
+    </section>
+
     <!-- ACERCA DEL PROYECTO -->
     <section data-vista="acerca" hidden>
       <div class="titulo-vista"><h2>Acerca del proyecto</h2></div>
@@ -429,7 +563,7 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
           <li><span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3H22"/></svg></span>
             <div><h3>5. Se cuida sola (watchdog)</h3><p>Un circuito aparte con un <b>NE555</b> funciona como un “perro guardián”. Mientras la IA y el micrófono andan bien, la ESP32 le manda un pulso cada 5 s. Si se cuelga y pasan unos 29 s sin pulso, el NE555 le corta la energía un momento y la reinicia sola. Cada reinicio queda anotado en <a href="#estado">Estado del dispositivo</a>.</p></div></li>
           <li><span class="paso-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.5 18z"/><path d="M12 11v6m0-6-2.5 2.5M12 11l2.5 2.5"/></svg></span>
-            <div><h3>6. Lo envía a la nube</h3><p>Cada <b>10 segundos</b>, por el WiFi del museo, manda un mensaje cifrado con el conteo, el ruido y su estado a una base de datos en internet. Esta página lee esa base de datos y se actualiza sola.</p></div></li>
+            <div><h3>6. Lo envía a la nube</h3><p>Cada <b>10 segundos</b> (se cambia en <a href="#ajustes">Configuración</a>), por el WiFi del museo, manda un mensaje cifrado con el conteo, el ruido y su estado a una base de datos en internet. Esta página lee esa base de datos y se actualiza sola.</p></div></li>
         </ol>
         <div class="dos">
           <div class="panel">
@@ -443,7 +577,9 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
               <li><b>Personas</b>: cuántas ve la IA en este momento; <b>máx</b> es lo más alto visto a la vez.</li>
               <li><b>Leq 1 min</b>: ruido promedio del último minuto; <b>pico</b>: lo más fuerte de los últimos 5 s.</li>
               <li><b>En vivo</b>: la cámara solo manda imágenes mientras alguien está mirando esa vista.</li>
-              <li><b>Mapa de calor</b>: dónde se quedó más tiempo la gente, visto desde la cámara.</li>
+              <li><b>Mapa de calor</b>: el ruido alrededor de la cámara y cuántas personas hubo.</li>
+              <li><b>Zonas de interés</b>: rectángulos que marcas sobre la imagen (por ejemplo frente a una obra); cada una tiene su propio mapa de calor de personas.</li>
+              <li><b>Reportes</b>: visitantes estimados por hora, por la mañana y por la tarde, en las fechas que elijas.</li>
             </ul>
           </div>
         </div>
@@ -547,7 +683,7 @@ const demo = (() => {
         ruido_db:+db.toFixed(1), ruido_leq:+(db-1.8).toFixed(1), ruido_pico:+(db+9+Math.random()*6).toFixed(1),
         abierto:true, watchdog:true, corte_wdt:false, rssi:i?-71:-58, uptime_s:t-est[p].inicio,
         heap_libre:i?151200:163800, latido_ok:true, latidos:Math.floor((t-est[p].inicio)/5), ms_ultimo_latido:(t*1000 - est[p].inicio*1000) % 5000,
-        latido_cada_ms:5000, corte_seg:29, cortes_wdt:i?2:0, reinicios:i?9:4, hora_placa:new Date(Date.now() - 5*3600000).toISOString().slice(0,19).replace("T"," ")}; })}; },
+        latido_cada_ms:5000, corte_seg:29, cortes_wdt:i?2:0, reinicios:i?9:4, envio_seg:10, hora_placa:new Date(Date.now() - 5*3600000).toISOString().slice(0,19).replace("T"," ")}; })}; },
     historial({horas}){ const paso = horas <= 6 ? 60 : horas <= 72 ? 600 : 3600, t1 = ahora(), placas = {};
       for (const p of ["sala1","sala2"]){ placas[p] = [];
         for (let t = Math.floor((t1 - horas*3600)/paso)*paso; t <= t1; t += paso){ const n = curva(p,t);
@@ -569,6 +705,48 @@ const demo = (() => {
           placas[p].push({h, lecturas:hoy && h === hFin ? 120 : 355 + Math.round(az()*5), personas:+n.toFixed(2), personas_max:Math.ceil(n + 1 + az()*2),
             llegadas:Math.round(n*9 + az()*6), ruido_db:+(44 + n*3.4 + az()*2).toFixed(1), ruido_pico:+(60 + n*4 + az()*8).toFixed(1)}); } }
       return {dia, zona:"America/Lima", placas}; },
+    // --- zonas de interés, configuración y reportes (vista previa) ---
+    _aj: {apertura: 9, corte: 13, cierre: 18, panel_seg: 10, camaras: {sala1: {envio_seg: 10}, sala2: {envio_seg: 10}},
+          zonas: [{id: 1, placa: "sala2", nombre: "Vitrina de la carabela", x1: .36, y1: .14, x2: .64, y2: .46},
+                  {id: 2, placa: "sala2", nombre: "Cuadro grande", x1: .64, y1: .56, x2: .96, y2: .9},
+                  {id: 3, placa: "sala1", nombre: "Mapa antiguo", x1: .12, y1: .2, x2: .44, y2: .56}], sig: 4},
+    ajustes_ver(){ return JSON.parse(JSON.stringify(this._aj)); },
+    ajustes_guardar({datos}){ const a = this._aj; for (const k of ["apertura","corte","cierre","panel_seg"]) if (datos[k] != null) a[k] = datos[k];
+      for (const [n, c] of Object.entries(datos.camaras || {})) a.camaras[n] = {envio_seg: c.envio_seg}; return this.ajustes_ver(); },
+    zona_guardar({datos}){ const z = {...datos, id: datos.id ?? this._aj.sig++}; this._aj.zonas = this._aj.zonas.filter(x => x.id !== z.id).concat(z); return z; },
+    zona_borrar({id}){ this._aj.zonas = this._aj.zonas.filter(x => x.id !== id); return {ok: true}; },
+    _pos(placa, desde, hasta){ const n1 = Math.max(1, Math.round((new Date(hasta) - new Date(desde)) / 86400000) + 1), out = [];
+      let s = (placa === "sala1" ? 7 : 13) + desde.charCodeAt(9); const az = () => (s = (s*16807) % 2147483647) / 2147483647;
+      const lect = 3240 * n1; for (let k = 0; k < 2600 * n1; k++){ const [ox,oy] = objetos[placa][Math.floor(az()*objetos[placa].length)];
+        const g = () => (az()+az()+az()-1.5)*.16; out.push([Math.min(.999,Math.max(0,ox+g())), Math.min(.999,Math.max(0,oy+g()))]); }
+      return {pos: out, lect}; },
+    calor_camara({placa, desde, hasta}){ const {pos, lect} = this._pos(placa, desde, hasta), rej = Array.from({length:24}, () => Array(32).fill(0));
+      pos.forEach(([x,y]) => rej[Math.floor(y*24)][Math.floor(x*32)]++);
+      const zonas = this._aj.zonas.filter(z => z.placa === placa).map(z => { const n = pos.filter(([x,y]) => x >= z.x1 && x < z.x2 && y >= z.y1 && y < z.y2).length;
+        return {id: z.id, nombre: z.nombre, total: n, personas_prom: +(n/lect).toFixed(2), pct_tiempo: +Math.min(96, 100*n/lect*.7).toFixed(1)}; });
+      return {placa, columnas: 32, filas: 24, desde, hasta, lecturas: lect, total: pos.length, rejilla: rej, zonas}; },
+    mapa_zona({id, desde, hasta}){ const z = this._aj.zonas.find(x => x.id === id); if (!z) return {error: "esa zona no existe"};
+      const {pos, lect} = this._pos(z.placa, desde, hasta), cols = 20, fils = Math.max(4, Math.min(30, Math.round(20*((z.y2-z.y1)*3)/((z.x2-z.x1)*4))));
+      const rej = Array.from({length: fils}, () => Array(cols).fill(0)); let n = 0;
+      pos.forEach(([x,y]) => { if (x >= z.x1 && x < z.x2 && y >= z.y1 && y < z.y2){ n++; rej[Math.min(fils-1, Math.floor((y-z.y1)/(z.y2-z.y1)*fils))][Math.min(cols-1, Math.floor((x-z.x1)/(z.x2-z.x1)*cols))]++; } });
+      const horas = Array.from({length: 9}, (_, i) => { const f = 1 + Math.sin(i/8*Math.PI); return {h: 9+i, lecturas: 360, personas: +(n/lect*f).toFixed(2), personas_max: Math.ceil(n/lect*f*2+1), llegadas: Math.round(n/lect*f*22)}; });
+      return {zona: z, desde, hasta, columnas: cols, filas: fils, total: n, rejilla: rej,
+        resumen: {lecturas: lect, personas_prom: +(n/lect).toFixed(2), personas_max: 4, llegadas: horas.reduce((a,h) => a+h.llegadas, 0), seg_con_gente: Math.round(lect*10*Math.min(.96, n/lect*.7)), pct_tiempo: +Math.min(96, 100*n/lect*.7).toFixed(1)}, horas}; },
+    reporte_visitantes({placas, desde, hasta}){ const a = this._aj, dias = [], det = [];
+      for (let d = desde; d <= hasta; d = new Date(new Date(d + "T12:00:00Z").getTime() + 86400000).toISOString().slice(0,10)){
+        const r = this.resumen_dia({dia: d}); const hs = {};
+        for (const p of placas || ["sala1","sala2"]) for (const x of r.placas[p] || []){ const o = hs[x.h] || (hs[x.h] = {h: x.h, visitantes: 0, personas_prom: 0, personas_max: 0, lecturas: 0});
+          o.visitantes += x.llegadas; o.personas_prom += x.personas; o.personas_max += x.personas_max; o.lecturas += x.lecturas; }
+        for (const o of Object.values(hs)) det.push({dia: d, ...o, personas_prom: +o.personas_prom.toFixed(2), periodo: o.h >= a.apertura && o.h < a.corte ? "manana" : o.h >= a.corte && o.h < a.cierre ? "tarde" : "fuera"}); }
+      const sum = (l, k) => l.reduce((x, y) => x + y[k], 0), por = k => det.filter(x => x.periodo === k);
+      const pico = l => l.length ? l.reduce((x, y) => y.visitantes > x.visitantes ? y : x).h : null;
+      const porDia = [...new Set(det.map(x => x.dia))].map(d => { const l = det.filter(x => x.dia === d);
+        return {dia: d, manana: sum(l.filter(x => x.periodo === "manana"), "visitantes"), tarde: sum(l.filter(x => x.periodo === "tarde"), "visitantes"), fuera: sum(l.filter(x => x.periodo === "fuera"), "visitantes"), total: sum(l, "visitantes"), personas_max: Math.max(...l.map(x => x.personas_max)), hora_pico: pico(l)}; });
+      const porHora = [...new Set(det.map(x => x.h))].sort((x, y) => x - y).map(h => { const l = det.filter(x => x.h === h);
+        return {h, periodo: l[0].periodo, visitantes: sum(l, "visitantes"), personas_prom: +(sum(l, "personas_prom")/l.length).toFixed(2), personas_max: Math.max(...l.map(x => x.personas_max)), dias: l.length, lecturas: sum(l, "lecturas")}; });
+      const periodos = {}; for (const k of ["manana","tarde","fuera"]){ const l = por(k); if (!l.length) continue;
+        const ph = porHora.filter(x => x.periodo === k); periodos[k] = {visitantes: sum(l, "visitantes"), personas_prom: +(sum(l, "personas_prom")/l.length).toFixed(2), personas_max: Math.max(...l.map(x => x.personas_max)), hora_pico: pico(ph)}; }
+      return {desde, hasta, apertura: a.apertura, corte: a.corte, cierre: a.cierre, total: sum(det, "visitantes"), lecturas: sum(det, "lecturas"), periodos, por_hora: porHora, por_dia: porDia, detalle: det, camaras: {}}; },
     ver_foto({placa}){ return {placa, hora:ahora() + Math.random(), edad_ms:300 + Math.round(Math.random()*400), jpeg:fotoDemo(placa)}; },
     mapa_dia({placa, dia, horas}){ const b = this.mapa({placa}), sc = horas ? .06 : 1;
       b.rejilla = b.rejilla.map(f => f.map(n => Math.round(n*sc))); b.total = b.rejilla.flat().reduce((a,c) => a+c, 0);
@@ -662,7 +840,7 @@ async function actualizarEstado(){
   try{
     ultimoEstado = await api("estado"); stRecibido = Date.now();
     nombres = ultimoEstado.placas.map(p => p.placa);
-    $("reloj").textContent = "Actualizado " + new Date(ultimoEstado.hora_servidor*1000).toLocaleTimeString("es-PE");
+    $("reloj").textContent = "Actualizado " + new Date(ultimoEstado.hora_servidor*1000).toLocaleTimeString("es-PE") + (refrescoSeg ? ` · cada ${fmtFrec(refrescoSeg)}` : "");
     const n = ultimoEstado.placas.filter(p => p.en_linea).length;
     $("pisos").querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.piso === piso));
     $("pildora").className = "pild" + (modoDemo ? " demo" : "");
@@ -670,6 +848,7 @@ async function actualizarEstado(){
     pintarPlacas();
     if (location.hash === "#estadisticas"){ pintarSelStats(); pintarStats(); }
     if (location.hash === "#mapa" && mpRango === "ahora"){ dibujarMapa(); pintarPanelMapa(); }
+    if (location.hash === "#ajustes" && !$("cfgCamaras").contains(document.activeElement)) pintarAjustes();
     if (location.hash === "#estado"){ pintarSelEstado(); if (!edEventos || Date.now() - edPedido > 60000) cargarEventos(); pintarEstadoDisp(); }
   }catch(e){
     $("reloj").textContent = "Sin conexión con Supabase. Reintentando…";
@@ -1263,7 +1442,7 @@ function resumenPiso(d){
   const lista = Object.values(horas).sort((a, b) => a.h - b.h).map(h => ({...h, ruido_db: h.lecturas ? h.ruidoSum / h.lecturas : null}));
   return {camaras, horas: lista};
 }
-function graficaBarras(svg, horas, campo, colorDe, linea){
+function graficaBarras(svg, horas, campo, colorDe, linea, unidad = " personas"){
   const W = 560, H = 200, iz = 36, de = 10, ar = 12, ab = 26;
   if (!horas.length){ svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle">Sin lecturas este día</text>`; return; }
   const h0 = Math.min(...horas.map(h => h.h)), h1 = Math.max(...horas.map(h => h.h)), nH = h1 - h0 + 1;
@@ -1276,7 +1455,7 @@ function graficaBarras(svg, horas, campo, colorDe, linea){
   const paso = nH > 12 ? 2 : 1;
   for (let h = h0; h <= h1; h++) if ((h - h0) % paso === 0) s += `<text x="${iz + (h - h0 + .5) * ancho}" y="${H-8}" text-anchor="middle">${h}h</text>`;
   for (const r of horas){ const x = iz + (r.h - h0) * ancho, v = r[campo];
-    s += `<rect x="${(x + ancho*.15).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(ancho*.7).toFixed(1)}" height="${Math.max(1, Y(piso0) - Y(v)).toFixed(1)}" rx="3" fill="${colorDe(v)}"><title>${rangoHora(r.h)}: ${num1(v)}${campo === "ruido_db" ? " dB" : " personas"}</title></rect>`; }
+    s += `<rect x="${(x + ancho*.15).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(ancho*.7).toFixed(1)}" height="${Math.max(1, Y(piso0) - Y(v)).toFixed(1)}" rx="3" fill="${colorDe(v, r)}"><title>${rangoHora(r.h)}: ${num1(v)}${campo === "ruido_db" ? " dB" : unidad}</title></rect>`; }
   if (linea){ const d = horas.map((r, j) => (j ? "L" : "M") + (iz + (r.h - h0 + .5) * ancho).toFixed(1) + " " + Y(r[linea]).toFixed(1)).join(" ");
     s += `<path d="${d}" fill="none" stroke="var(--serie2)" stroke-width="2" stroke-linejoin="round"/>` + horas.map(r => `<circle cx="${(iz + (r.h - h0 + .5) * ancho).toFixed(1)}" cy="${Y(r[linea]).toFixed(1)}" r="3" fill="var(--serie2)"><title>${rangoHora(r.h)}: máximo ${r[linea]}</title></circle>`).join(""); }
   svg.innerHTML = s;
@@ -1379,6 +1558,372 @@ $("selVivo").addEventListener("click", ev => { const b = ev.target.closest("butt
   placaVivo = b.dataset.p; pintarSelVivo(); reiniciarVivo("Conectando con la cámara…"); bucleVivo(); });
 document.addEventListener("visibilitychange", () => { if (enVivoVisible()) bucleVivo(); });
 
+// ======================================================================================
+// ---- CONFIGURACIÓN (frecuencia de envío de cada cámara, refresco del panel, mañana/tarde) ----
+// Se guarda en Supabase (tabla ajustes y config_placa). La ESP32 recibe su frecuencia en la
+// respuesta de cada envío ("envio_seg") y la aplica sola; el panel muestra cuál está usando.
+let ajustes = {apertura: 9, corte: 13, cierre: 18, panel_seg: 10, camaras: {}, zonas: []}, ajustesListos = false, ajustesFalta = false;
+const OPC_ENVIO = [5, 10, 15, 20, 30, 60, 120, 300], OPC_PANEL = [5, 10, 15, 30, 60, 120];
+const fmtFrec = s => s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s/60)} min ${s%60} s` : `${s/60} min`;
+const hh = h => String(h).padStart(2, "0") + ":00";
+async function cargarAjustes(){
+  try { ajustes = await api("ajustes_ver"); ajustesListos = true; ajustesFalta = false; }
+  catch(e){ ajustesFalta = /404|PGRST|HTTP 4/.test(e.message); }
+  programarRefresco();
+  return ajustes;
+}
+function pintarAjustes(){
+  const av = $("cfgAviso");
+  if (ajustesFalta){ av.hidden = false; av.className = "aviso-st mal"; av.innerHTML = "Para guardar la configuración falta correr <b>zonas-reportes.sql</b> en Supabase (SQL Editor → Run)."; }
+  const camaras = Object.keys({...ajustes.camaras, ...Object.fromEntries(nombres.map(n => [n, 1]))}).sort();
+  $("cfgCamaras").innerHTML = camaras.length ? camaras.map(n => {
+    const elegido = ajustes.camaras?.[n]?.envio_seg ?? 10, est = ultimoEstado?.placas.find(p => p.placa === n), usa = est?.envio_seg;
+    const horasAbierto = Math.max(1, (ajustes.cierre ?? 18) - (ajustes.apertura ?? 9));
+    const estado = usa == null ? `<small>Todavía no reporta su frecuencia (falta subir el firmware nuevo o está apagada).</small>`
+      : usa === elegido ? `<small class="ok">✓ La cámara ya está enviando cada ${fmtFrec(usa)}.</small>`
+      : `<small class="pend">Pendiente: la cámara envía cada ${fmtFrec(usa)}; cambia a ${fmtFrec(elegido)} en su próximo envío.</small>`;
+    return `<div class="cfg-cam" data-p="${esc(n)}"><div class="top"><b>${esc(info(n).nombre)} <small>(${esc(n)} · piso ${info(n).piso})</small></b>
+      <label><span class="oculto">Frecuencia de envío de ${esc(info(n).nombre)}</span><select data-envio="${esc(n)}">${OPC_ENVIO.map(s => `<option value="${s}" ${s === elegido ? "selected" : ""}>cada ${fmtFrec(s)}</option>`).join("")}</select></label></div>
+      ${estado}<small>≈ ${Math.round(horasAbierto * 3600 / elegido).toLocaleString("es-PE")} lecturas por día abierto (${horasAbierto} h).</small></div>`; }).join("")
+    : `<p class="vacio">Todavía no hay cámaras registradas.</p>`;
+  const ps = ajustes.panel_seg ?? 10;
+  $("cfgPanel").innerHTML = OPC_PANEL.map(s => `<option value="${s}" ${s === ps ? "selected" : ""}>${fmtFrec(s)}</option>`).join("");
+  $("cfgPanelNota").textContent = `Los mapas, zonas y reportes se actualizan cada ${fmtFrec(Math.max(30, ps))}${ps < 30 ? " (mínimo 30 s, porque piden más datos)" : ""}.`;
+  const opH = (sel, desde, hasta, v) => { $(sel).innerHTML = Array.from({length: hasta - desde + 1}, (_, i) => desde + i).map(h => `<option value="${h}" ${h === v ? "selected" : ""}>${hh(h)}</option>`).join(""); };
+  opH("cfgApertura", 0, 22, ajustes.apertura ?? 9); opH("cfgCorte", 1, 23, ajustes.corte ?? 13); opH("cfgCierre", 2, 24, ajustes.cierre ?? 18);
+}
+$("cfgGuardar").addEventListener("click", async () => {
+  const av = $("cfgAviso"), btn = $("cfgGuardar");
+  const datos = {apertura: +$("cfgApertura").value, corte: +$("cfgCorte").value, cierre: +$("cfgCierre").value, panel_seg: +$("cfgPanel").value, camaras: {}};
+  $("cfgCamaras").querySelectorAll("select[data-envio]").forEach(s => { datos.camaras[s.dataset.envio] = {envio_seg: +s.value}; });
+  if (!(datos.apertura < datos.corte && datos.corte < datos.cierre)){
+    av.hidden = false; av.className = "aviso-st mal"; av.textContent = "Revisa el horario: tiene que abrir antes de que empiece la tarde, y la tarde antes del cierre."; return; }
+  btn.disabled = true; btn.textContent = "Guardando…";
+  try { ajustes = await api("ajustes_guardar", {datos}); ajustesListos = true; ajustesFalta = false; programarRefresco(); pintarAjustes();
+    av.hidden = false; av.className = "aviso-st ok"; av.textContent = "Guardado. Cada cámara toma su nueva frecuencia en su próximo envío y la recuerda aunque se reinicie.";
+  } catch(e){ av.hidden = false; av.className = "aviso-st mal";
+    av.innerHTML = /404|PGRST/.test(e.message) ? "Falta correr <b>zonas-reportes.sql</b> en Supabase." : "No se pudo guardar (" + esc(e.message) + ").";
+  } finally { btn.disabled = false; btn.textContent = "Guardar cambios"; }
+});
+
+// Refresco del panel: el estado cada panel_seg; las vistas pesadas cada max(30 s, panel_seg)
+let timerEstado = null, timerVistas = null, refrescoSeg = null;
+function programarRefresco(){
+  const s = Math.max(5, Math.min(300, ajustes.panel_seg || 10));
+  if (s === refrescoSeg && timerEstado) return; refrescoSeg = s;
+  clearInterval(timerEstado); clearInterval(timerVistas);
+  timerEstado = setInterval(() => { if ($("login").hidden) actualizarEstado(); }, s * 1000);
+  timerVistas = setInterval(() => { if (!$("login").hidden) return; const v = location.hash.slice(1);
+    if (v === "historial") actualizarHistorial(); if (v === "mapa") actualizarMapa();
+    if (v === "resumen" && (rsDia === hoyLima() || !rsDatos)) cargarResumen();
+    if (v === "zonas" && !ziDibujo && $("zForm").hidden && ziHasta === hoyLima()) cargarZonas();
+    if (v === "reportes" && rpHasta === hoyLima()) cargarReporte(); }, Math.max(30, s) * 1000);
+}
+
+// ---- ZONAS DE INTERÉS ----
+// Una zona es un rectángulo sobre la imagen de la cámara (x, y de 0 a 1). El mapa de calor de la
+// zona usa las posiciones de las personas que cayeron dentro de ese rectángulo.
+const ZCOL = ["#1d56c9", "#e08a1e", "#1f8a4c", "#c2417a", "#7a4fd6", "#0e8fa3", "#b5651d", "#5b6ee1"];
+let ziPlaca = null, ziDesde = null, ziHasta = null, ziSel = null, ziCalor = null, ziMapa = null, ziDibujo = null, ziArrastre = null, ziEditar = null, ziFondo = {};
+const zonasDe = p => (ajustes.zonas || []).filter(z => z.placa === p);
+const colorZona = z => ZCOL[Math.max(0, zonasDe(z.placa).findIndex(x => x.id === z.id)) % ZCOL.length];
+function fondoDe(p){ if (!(p in ziFondo)){ try { const s = localStorage.getItem("fondo-" + p); ziFondo[p] = s ? Object.assign(new Image(), {src: s}) : null; } catch(e){ ziFondo[p] = null; } } return ziFondo[p]; }
+function paletaCalor(){ const cs = getComputedStyle(document.documentElement);
+  return ["--c1", "--c2", "--c3"].map(v => { const x = cs.getPropertyValue(v).trim().replace("#", ""); return [0, 2, 4].map(i => parseInt(x.substr(i, 2), 16)); }); }
+// Pinta una rejilla de conteos como manchas suaves (interpolación bilineal) en el rectángulo dado
+function pintarCalor(g, rejilla, X, Y, W, H, alfaMax){
+  const filas = rejilla.length, cols = rejilla[0]?.length || 0; if (!filas || !cols) return 0;
+  if (!Math.max(0, ...rejilla.flat())) return 0;
+  // suaviza la rejilla (filtro 1-2-1 en las dos direcciones) para que se vean manchas y no cuadritos
+  const P = [1, 2, 1], at = (f, k) => rejilla[Math.max(0, Math.min(filas - 1, f))][Math.max(0, Math.min(cols - 1, k))];
+  rejilla = rejilla.map((fila, f) => fila.map((_, k) => { let t = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) t += P[a + 1] * P[b + 1] * at(f + a, k + b); return t / 16; }));
+  const max = Math.max(0, ...rejilla.flat());
+  const pal = paletaCalor(), w = Math.max(8, Math.round(W / 4)), h = Math.max(8, Math.round(H / 4));
+  const off = document.createElement("canvas"); off.width = w; off.height = h;
+  const og = off.getContext("2d"), im = og.createImageData(w, h), d = im.data;
+  const v = (f, k) => Math.sqrt(rejilla[Math.max(0, Math.min(filas - 1, f))][Math.max(0, Math.min(cols - 1, k))] / max);
+  for (let py = 0; py < h; py++){ const fy = (py + .5) / h * filas - .5, f0 = Math.floor(fy), ty = fy - f0;
+    for (let px = 0; px < w; px++){ const fx = (px + .5) / w * cols - .5, k0 = Math.floor(fx), tx = fx - k0;
+      const val = (v(f0, k0) * (1 - tx) + v(f0, k0 + 1) * tx) * (1 - ty) + (v(f0 + 1, k0) * (1 - tx) + v(f0 + 1, k0 + 1) * tx) * ty;
+      const i = (py * w + px) * 4; if (val < .02){ d[i + 3] = 0; continue; }
+      const x = Math.min(1.999, val * 2), j = Math.floor(x), t = x - j, a = pal[j], b = pal[j + 1];
+      d[i] = a[0] + (b[0] - a[0]) * t; d[i + 1] = a[1] + (b[1] - a[1]) * t; d[i + 2] = a[2] + (b[2] - a[2]) * t;
+      d[i + 3] = 255 * alfaMax * Math.min(1, .25 + val * .9); } }
+  og.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(off, X, Y, W, H); return max;
+}
+function pintarSelZona(){
+  const delPiso = nombres.filter(n => info(n).piso === piso);
+  if (!delPiso.includes(ziPlaca)) ziPlaca = (placaMapa && delPiso.includes(placaMapa)) ? placaMapa : delPiso[0] || null;
+  $("selZona").innerHTML = delPiso.map(n => `<button class="btn ${n === ziPlaca ? "on" : ""}" data-p="${esc(n)}">${esc(info(n).nombre)}</button>`).join("");
+}
+function dibujarVistaZonas(){
+  const cv = $("zVista"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
+  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+  g.clearRect(0, 0, W, H);
+  const f = ziPlaca ? fondoDe(ziPlaca) : null;
+  if (f && f.complete && f.naturalWidth){ g.drawImage(f, 0, 0, W, H); g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(0, 0, W, H); }
+  else { g.fillStyle = v("--pista"); g.fillRect(0, 0, W, H); g.strokeStyle = "rgba(128,128,128,.18)"; g.lineWidth = 1;
+    for (let x = 1; x < 8; x++){ g.beginPath(); g.moveTo(x * W / 8, 0); g.lineTo(x * W / 8, H); g.stroke(); }
+    for (let y = 1; y < 6; y++){ g.beginPath(); g.moveTo(0, y * H / 6); g.lineTo(W, y * H / 6); g.stroke(); }
+    g.fillStyle = v("--tenue"); g.font = "500 13px " + v("--f-texto"); g.textAlign = "center";
+    g.fillText("Vista de la cámara · pulsa “Usar foto de la cámara” para ver la sala de fondo", W / 2, H - 14); }
+  if (ziCalor && ziCalor.placa === ziPlaca) pintarCalor(g, ziCalor.rejilla, 0, 0, W, H, .62);
+  for (const z of zonasDe(ziPlaca)){ if (ziEditar && ziEditar.id === z.id && ziDibujo) continue;
+    const c = colorZona(z), x = z.x1 * W, y = z.y1 * H, w = (z.x2 - z.x1) * W, h = (z.y2 - z.y1) * H, sel = z.id === ziSel;
+    g.fillStyle = c + (sel ? "26" : "14"); g.fillRect(x, y, w, h);
+    g.strokeStyle = c; g.lineWidth = sel ? 4 : 2.5; g.setLineDash(sel ? [] : [8, 5]); g.strokeRect(x, y, w, h); g.setLineDash([]);
+    g.font = "700 13px " + v("--f-texto"); const tw = g.measureText(z.nombre).width + 16;
+    g.fillStyle = c; g.beginPath(); g.roundRect(x, Math.max(0, y - 24), Math.min(tw, W - x), 22, 5); g.fill();
+    g.fillStyle = "#fff"; g.textAlign = "left"; g.fillText(z.nombre, x + 8, Math.max(0, y - 24) + 15, W - x - 12); }
+  if (ziDibujo){ const r = rectDe(ziDibujo); if (r){ g.fillStyle = "rgba(29,86,201,.18)"; g.fillRect(r.x1 * W, r.y1 * H, (r.x2 - r.x1) * W, (r.y2 - r.y1) * H);
+    g.strokeStyle = v("--acento"); g.lineWidth = 3; g.setLineDash([6, 4]); g.strokeRect(r.x1 * W, r.y1 * H, (r.x2 - r.x1) * W, (r.y2 - r.y1) * H); g.setLineDash([]); } }
+}
+const rectDe = d => d && d.b ? {x1: Math.min(d.a[0], d.b[0]), y1: Math.min(d.a[1], d.b[1]), x2: Math.max(d.a[0], d.b[0]), y2: Math.max(d.a[1], d.b[1])} : null;
+function pintarListaZonas(){
+  const zs = zonasDe(ziPlaca), st = Object.fromEntries((ziCalor?.placa === ziPlaca ? ziCalor.zonas : []).map(z => [z.id, z]));
+  $("zLista").innerHTML = !ziPlaca ? `<li class="vacio">No hay cámaras en el piso ${piso}.</li>` : zs.length ? zs.map(z => { const s = st[z.id];
+    return `<li><div class="zi ${z.id === ziSel ? "on" : ""}" data-id="${z.id}" role="button" tabindex="0"><b><i style="background:${colorZona(z)}"></i>${esc(z.nombre)}</b>
+      <small>${s ? `${s.pct_tiempo ?? 0}% del tiempo con gente · ${num1(s.personas_prom ?? 0)} personas en promedio` : "—"}</small>
+      <div class="grupo"><button class="btn" type="button" data-acc="renombrar">Renombrar</button><button class="btn" type="button" data-acc="redibujar">Redibujar</button><button class="btn peligro" type="button" data-acc="borrar">Borrar</button></div></div></li>`; }).join("")
+    : `<li class="vacio">Esta cámara todavía no tiene zonas. Pulsa <b>Nueva zona</b> y arrastra sobre la imagen.</li>`;
+}
+function textoRango(d1, d2){ return d1 === d2 ? (d1 === hoyLima() ? "hoy" : fmtDiaIso(d1)) : `del ${fmtDiaIso(d1)} al ${fmtDiaIso(d2)}`; }
+async function cargarZonas(){
+  pintarSelZona(); if (!ziDesde){ ziDesde = ziHasta = hoyLima(); }
+  $("zFecha").max = hoyLima();
+  const av = $("zAviso");
+  if (!ajustesListos) await cargarAjustes();
+  if (ajustesFalta){ av.hidden = false; av.className = "aviso-st mal"; av.innerHTML = "Para las zonas de interés falta correr <b>zonas-reportes.sql</b> en Supabase (SQL Editor → Run)."; }
+  if (ziSel && !zonasDe(ziPlaca).some(z => z.id === ziSel)) ziSel = null;
+  if (!ziSel && zonasDe(ziPlaca).length) ziSel = zonasDe(ziPlaca)[0].id;
+  dibujarVistaZonas(); pintarListaZonas();
+  if (!ziPlaca || ajustesFalta) { $("zDetalle").hidden = true; return; }
+  const placa = ziPlaca, d1 = ziDesde, d2 = ziHasta;
+  try {
+    const c = await api("calor_camara", {placa, desde: d1, hasta: d2}); if (placa !== ziPlaca || d1 !== ziDesde) return;
+    ziCalor = c; if (!av.className.includes("mal") || !ajustesFalta) av.hidden = true;
+    $("zAyuda").innerHTML = `Cada rectángulo es una <b>zona de interés</b>. Las manchas muestran dónde estuvo la gente ${textoRango(d1, d2)} (${(c.total || 0).toLocaleString("es-PE")} posiciones en ${(c.lecturas || 0).toLocaleString("es-PE")} lecturas).`;
+    dibujarVistaZonas(); pintarListaZonas();
+    await cargarMapaZona();
+  } catch(e){ av.hidden = false; av.className = "aviso-st mal";
+    av.innerHTML = /404|PGRST|HTTP 4/.test(e.message) ? "Falta correr <b>zonas-reportes.sql</b> en Supabase." : "No se pudo leer el mapa de calor. Reintentando…"; }
+}
+async function cargarMapaZona(){
+  if (!ziSel){ $("zDetalle").hidden = true; return; }
+  const id = ziSel, d1 = ziDesde, d2 = ziHasta;
+  try { const m = await api("mapa_zona", {id, desde: d1, hasta: d2}); if (id !== ziSel || d1 !== ziDesde) return;
+    if (m.error){ $("zDetalle").hidden = true; return; }
+    ziMapa = m; pintarMapaZona(); } catch(e){}
+}
+function pintarMapaZona(){
+  const m = ziMapa; if (!m) return; const z = m.zona, s = m.resumen || {};
+  $("zDetalle").hidden = false;
+  $("zTitulo").innerHTML = `<span class="punto" style="display:inline-block;background:${colorZona(z)};margin-right:8px"></span>${esc(z.nombre)} · ${textoRango(m.desde, m.hasta)}`;
+  const pico = (m.horas || []).reduce((a, h) => !a || +h.personas > +a.personas ? h : a, null);
+  $("zKpis").innerHTML = `
+    <div class="kpi"><span>Tiempo con gente</span><b>${s.lecturas ? (s.pct_tiempo ?? 0) + "<small>%</small>" : "—"}</b><small>${s.lecturas ? fmtDur(s.seg_con_gente) + " con alguien en la zona" : "sin lecturas"}</small></div>
+    <div class="kpi"><span>Personas a la vez</span><b>${s.lecturas ? num1(s.personas_prom) : "—"}</b><small>en promedio · máximo ${s.personas_max ?? "—"}</small></div>
+    <div class="kpi"><span>Llegadas a la zona</span><b>${s.lecturas ? (s.llegadas ?? 0).toLocaleString("es-PE") : "—"}</b><small>estimadas (cuando el conteo de la zona sube)</small></div>
+    <div class="kpi"><span>Hora pico</span><b>${pico && +pico.personas > 0 ? hh(pico.h) : "—"}</b><small>${pico && +pico.personas > 0 ? rangoHora(pico.h) + " · " + num1(pico.personas) + " personas a la vez" : "sin gente registrada"}</small></div>`;
+  // mapa de calor dentro de la zona, con la forma real de la zona
+  const cv = $("zCalor"), zw = z.x2 - z.x1, zh = z.y2 - z.y1, W = 640, H = Math.round(Math.max(200, Math.min(480, W * zh * 3 / (zw * 4))));
+  cv.width = W; cv.height = H; const g = cv.getContext("2d"), cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+  g.clearRect(0, 0, W, H);
+  const f = fondoDe(z.placa);
+  if (f && f.complete && f.naturalWidth){ g.globalAlpha = .55; g.drawImage(f, z.x1 * f.naturalWidth, z.y1 * f.naturalHeight, zw * f.naturalWidth, zh * f.naturalHeight, 0, 0, W, H); g.globalAlpha = 1; }
+  else { g.fillStyle = v("--pista"); g.fillRect(0, 0, W, H); }
+  const max = pintarCalor(g, m.rejilla, 0, 0, W, H, .85);
+  g.strokeStyle = colorZona(z); g.lineWidth = 6; g.strokeRect(3, 3, W - 6, H - 6);
+  if (!max){ g.fillStyle = v("--tenue"); g.font = "500 15px " + v("--f-texto"); g.textAlign = "center"; g.fillText("Nadie estuvo dentro de esta zona en este periodo", W / 2, H / 2); }
+  $("zCalorSub").textContent = `${(m.total || 0).toLocaleString("es-PE")} posiciones de personas dentro de la zona · rejilla de ${m.columnas} × ${m.filas}. Más rojo = más tiempo.`;
+  graficaBarras($("zGHoras"), (m.horas || []).map(h => ({...h, personas: +h.personas})), "personas", () => colorZona(z), "personas_max");
+}
+// --- dibujar zonas con el mouse o el dedo ---
+function puntoEn(ev){ const r = $("zVista").getBoundingClientRect(); return [Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height))]; }
+function empezarDibujo(zona){
+  if (!ziPlaca) return; ziEditar = zona || null; ziDibujo = {a: null, b: null};
+  $("zVista").classList.add("dibujando"); $("zForm").hidden = true;
+  const av = $("zAviso"); av.hidden = false; av.className = "aviso-st gris";
+  av.textContent = zona ? `Arrastra sobre la imagen el nuevo rectángulo de “${zona.nombre}”.` : "Arrastra sobre la imagen para marcar la zona de interés (por ejemplo, el espacio frente a una obra).";
+  dibujarVistaZonas();
+}
+function cancelarDibujo(){ ziDibujo = null; ziEditar = null; $("zVista").classList.remove("dibujando"); $("zForm").hidden = true; $("zAviso").hidden = true; dibujarVistaZonas(); }
+$("zVista").addEventListener("pointerdown", ev => { if (!ziDibujo) return; ev.preventDefault(); $("zVista").setPointerCapture(ev.pointerId); ziArrastre = true; ziDibujo.a = puntoEn(ev); ziDibujo.b = null; });
+$("zVista").addEventListener("pointermove", ev => { if (!ziDibujo || !ziArrastre) return; ziDibujo.b = puntoEn(ev); dibujarVistaZonas(); });
+$("zVista").addEventListener("pointerup", async ev => { if (!ziDibujo || !ziArrastre) return; ziArrastre = false; ziDibujo.b = puntoEn(ev);
+  const r = rectDe(ziDibujo);
+  if (!r || r.x2 - r.x1 < .03 || r.y2 - r.y1 < .03){ $("zAviso").className = "aviso-st gris"; $("zAviso").textContent = "Muy pequeña. Arrastra un rectángulo más grande."; ziDibujo.b = null; dibujarVistaZonas(); return; }
+  dibujarVistaZonas();
+  if (ziEditar){ await guardarZona({...ziEditar, ...r}); return; }
+  $("zForm").hidden = false; $("zNombre").value = ""; $("zNombre").focus();
+  $("zAviso").className = "aviso-st gris"; $("zAviso").textContent = "Ponle un nombre a la zona y pulsa Guardar.";
+});
+$("zVista").addEventListener("click", ev => { if (ziDibujo) return; const [x, y] = puntoEn(ev);
+  const z = zonasDe(ziPlaca).filter(z => x >= z.x1 && x <= z.x2 && y >= z.y1 && y <= z.y2).sort((a, b) => (a.x2 - a.x1) * (a.y2 - a.y1) - (b.x2 - b.x1) * (b.y2 - b.y1))[0];
+  if (z && z.id !== ziSel){ ziSel = z.id; dibujarVistaZonas(); pintarListaZonas(); cargarMapaZona(); } });
+async function guardarZona(z){
+  const av = $("zAviso");
+  try { const g = await api("zona_guardar", {datos: {id: z.id ?? null, placa: z.placa || ziPlaca, nombre: z.nombre, x1: +z.x1.toFixed(4), y1: +z.y1.toFixed(4), x2: +z.x2.toFixed(4), y2: +z.y2.toFixed(4)}});
+    ajustes.zonas = (ajustes.zonas || []).filter(x => x.id !== g.id).concat(g).sort((a, b) => a.id - b.id);
+    ziSel = g.id; cancelarDibujo(); av.hidden = false; av.className = "aviso-st ok"; av.textContent = `Zona “${g.nombre}” guardada. Su mapa de calor está abajo.`;
+    await cargarZonas();
+  } catch(e){ av.hidden = false; av.className = "aviso-st mal";
+    av.innerHTML = /404|PGRST/.test(e.message) ? "Falta correr <b>zonas-reportes.sql</b> en Supabase." : "No se pudo guardar la zona (" + esc(e.message) + ")."; }
+}
+// el mismo formulario sirve para una zona nueva y para renombrar (ziEditar = la zona que se cambia)
+$("zForm").addEventListener("submit", ev => { ev.preventDefault(); const nombre = $("zNombre").value.trim(), r = rectDe(ziDibujo);
+  if (!nombre){ $("zNombre").focus(); return; } if (!r) return; guardarZona({...(ziEditar || {}), ...r, nombre, placa: ziPlaca}); });
+$("zCancelar").addEventListener("click", cancelarDibujo);
+$("zNueva").addEventListener("click", () => { if (ziDibujo) cancelarDibujo(); else if (zonasDe(ziPlaca).length >= 8){ $("zAviso").hidden = false; $("zAviso").className = "aviso-st gris"; $("zAviso").textContent = "Máximo 8 zonas por cámara. Borra o redibuja una."; } else empezarDibujo(null); });
+$("zLista").addEventListener("click", async ev => {
+  const it = ev.target.closest(".zi"); if (!it) return; const z = zonasDe(ziPlaca).find(x => x.id === +it.dataset.id); if (!z) return;
+  const acc = ev.target.closest("button[data-acc]")?.dataset.acc;
+  if (acc === "renombrar"){ $("zForm").hidden = false; $("zNombre").value = z.nombre; $("zNombre").focus(); ziEditar = z; ziDibujo = {a: [z.x1, z.y1], b: [z.x2, z.y2]}; ziSel = z.id; dibujarVistaZonas(); return; }
+  if (acc === "redibujar"){ ziSel = z.id; empezarDibujo(z); return; }
+  if (acc === "borrar"){ const b = ev.target.closest("button");
+    if (!b.classList.contains("confirmar")){ b.classList.add("confirmar"); b.textContent = "¿Borrar? Sí"; setTimeout(() => { b.classList.remove("confirmar"); b.textContent = "Borrar"; }, 3500); return; }
+    try { await api("zona_borrar", {id: z.id}); ajustes.zonas = ajustes.zonas.filter(x => x.id !== z.id); if (ziSel === z.id) ziSel = null; ziMapa = null; cargarZonas(); }
+    catch(e){ $("zAviso").hidden = false; $("zAviso").className = "aviso-st mal"; $("zAviso").textContent = "No se pudo borrar (" + e.message + ")."; } return; }
+  if (z.id !== ziSel){ ziSel = z.id; dibujarVistaZonas(); pintarListaZonas(); cargarMapaZona(); }
+});
+$("zLista").addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList.contains("zi")){ ev.preventDefault(); ev.target.click(); } });
+$("selZona").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; ziPlaca = b.dataset.p; ziSel = null; ziMapa = null; ziCalor = null; cancelarDibujo(); cargarZonas(); });
+$("zRango").addEventListener("click", ev => { const b = ev.target.closest("button[data-r]"); if (!b) return; const n = +b.dataset.r, hoy = hoyLima();
+  if (n <= 1){ ziDesde = ziHasta = diaMenos(hoy, n); } else { ziHasta = hoy; ziDesde = diaMenos(hoy, n - 1); }
+  [...$("zRango").querySelectorAll("button")].forEach(x => x.classList.toggle("on", x === b)); $("zFecha").value = ""; cargarZonas(); });
+$("zFecha").addEventListener("change", () => { if (!$("zFecha").value) return; ziDesde = ziHasta = $("zFecha").value;
+  [...$("zRango").querySelectorAll("button")].forEach(x => x.classList.remove("on")); cargarZonas(); });
+// foto de fondo: pide imágenes a la cámara (como En vivo) hasta que llegue una reciente
+$("zFoto").addEventListener("click", async () => {
+  if (!ziPlaca) return; const btn = $("zFoto"), av = $("zAviso"), p = ziPlaca; btn.disabled = true;
+  av.hidden = false; av.className = "aviso-st gris"; av.textContent = "Pidiendo una imagen a la cámara… puede tardar hasta 15 s.";
+  try {
+    for (let i = 0; i < 30; i++){
+      const f = await api("ver_foto", {placa: p});
+      if (f.jpeg && f.edad_ms < 6000){ const src = "data:image/jpeg;base64," + f.jpeg.replace(/\s/g, "");
+        try { localStorage.setItem("fondo-" + p, src); } catch(e){}
+        ziFondo[p] = Object.assign(new Image(), {src}); ziFondo[p].onload = () => { dibujarVistaZonas(); if (ziMapa) pintarMapaZona(); };
+        av.className = "aviso-st ok"; av.textContent = "Listo: la foto quedó de fondo (se guarda en este navegador). Ahora dibuja tus zonas sobre ella."; return; }
+      await new Promise(r => setTimeout(r, 500));
+    }
+    av.className = "aviso-st mal"; av.textContent = "La cámara no mandó imagen. Revisa que esté en línea y prueba otra vez.";
+  } catch(e){ av.className = "aviso-st mal"; av.textContent = "No se pudo pedir la imagen (" + e.message + ")."; }
+  finally { btn.disabled = false; }
+});
+
+// ---- REPORTES DE VISITANTES (por hora, mañana y tarde) ----
+let rpDesde = null, rpHasta = null, rpCam = "piso", rpDatos = null;
+const NOMBRE_PER = {manana: "Mañana", tarde: "Tarde", fuera: "Fuera de horario"}, COLOR_PER = {manana: "var(--serie1)", tarde: "var(--serie2)", fuera: "var(--tenue)"};
+function rangoReporte(r){ const hoy = hoyLima();
+  if (r === "hoy") return [hoy, hoy]; if (r === "ayer") return [diaMenos(hoy, 1), diaMenos(hoy, 1)];
+  if (r === "mes") return [hoy.slice(0, 8) + "01", hoy]; return [diaMenos(hoy, +r - 1), hoy]; }
+function pintarSelReporte(){
+  const delPiso = nombres.filter(n => info(n).piso === piso);
+  if (rpCam !== "piso" && !delPiso.includes(rpCam)) rpCam = "piso";
+  $("rpCam").innerHTML = `<button class="btn ${rpCam === "piso" ? "on" : ""}" data-p="piso">Todo el piso ${piso}</button>` +
+    (delPiso.length > 1 ? delPiso.map(n => `<button class="btn ${n === rpCam ? "on" : ""}" data-p="${esc(n)}">${esc(info(n).nombre)}</button>`).join("") : "");
+}
+async function cargarReporte(){
+  if (!rpDesde) [rpDesde, rpHasta] = rangoReporte("7");
+  pintarSelReporte(); $("rpDesde").value = rpDesde; $("rpHasta").value = rpHasta; $("rpDesde").max = $("rpHasta").max = hoyLima();
+  const placas = rpCam === "piso" ? Object.keys(CAMARAS).filter(n => info(n).piso === piso).concat(nombres.filter(n => !CAMARAS[n] && info(n).piso === piso)) : [rpCam];
+  const pedido = rpDesde + rpHasta + rpCam + piso;
+  try { const d = await api("reporte_visitantes", {placas, desde: rpDesde, hasta: rpHasta}); if (pedido !== rpDesde + rpHasta + rpCam + piso) return;
+    rpDatos = d; $("rpAviso").hidden = true; pintarReporte(); }
+  catch(e){ $("rpAviso").hidden = false; $("rpAviso").className = "aviso-st mal";
+    $("rpAviso").innerHTML = /404|PGRST|HTTP 4/.test(e.message) ? "Para los reportes falta correr <b>zonas-reportes.sql</b> en Supabase (SQL Editor → Run)." : "No se pudo leer el reporte. Reintentando…"; }
+}
+function pintarReporte(){
+  const d = rpDatos; if (!d) return;
+  const per = d.periodos || {}, tot = d.total || 0, m = per.manana?.visitantes || 0, t = per.tarde?.visitantes || 0;
+  const quien = rpCam === "piso" ? `piso ${piso}` : info(rpCam).nombre;
+  $("rpTitulo").textContent = `Reportes de visitantes · ${quien}`;
+  const pico = (d.por_hora || []).reduce((a, h) => !a || h.visitantes > a.visitantes ? h : a, null);
+  const nd = (d.por_dia || []).length;
+  $("rpKpis").innerHTML = `
+    <div class="kpi"><span>Visitantes</span><b>${tot.toLocaleString("es-PE")}</b><small>${textoRango(d.desde, d.hasta)}${nd > 1 ? ` · ${Math.round(tot / nd).toLocaleString("es-PE")} por día` : ""}</small></div>
+    <div class="kpi"><span>Mañana</span><b>${m.toLocaleString("es-PE")}</b><small>${hh(d.apertura)} – ${hh(d.corte)}${tot ? ` · ${Math.round(100 * m / tot)}%` : ""}</small></div>
+    <div class="kpi"><span>Tarde</span><b>${t.toLocaleString("es-PE")}</b><small>${hh(d.corte)} – ${hh(d.cierre)}${tot ? ` · ${Math.round(100 * t / tot)}%` : ""}</small></div>
+    <div class="kpi"><span>Hora con más visitantes</span><b>${pico && pico.visitantes ? hh(pico.h) : "—"}</b><small>${pico && pico.visitantes ? rangoHora(pico.h) + " · " + pico.visitantes.toLocaleString("es-PE") + " visitantes" : "sin datos"}</small></div>`;
+  $("rpSubHora").textContent = nd > 1 ? `Suma de los ${nd} días con datos` : "Visitantes que llegaron en cada hora";
+  graficaBarras($("rpGHora"), (d.por_hora || []).map(h => ({...h, visitantes: +h.visitantes})), "visitantes", (v, r) => COLOR_PER[r?.periodo] || "var(--serie1)", null, " visitantes");
+  graficaDias($("rpGDia"), d.por_dia || []);
+  const filaPer = k => { const p = per[k]; if (!p) return "";
+    const hor = k === "manana" ? `${hh(d.apertura)} – ${hh(d.corte)}` : k === "tarde" ? `${hh(d.corte)} – ${hh(d.cierre)}` : "antes de abrir o después de cerrar";
+    return `<tr><td><span class="per"><i style="background:${COLOR_PER[k]}"></i>${NOMBRE_PER[k]}</span></td><td class="n">${hor}</td><td class="n"><b>${(p.visitantes || 0).toLocaleString("es-PE")}</b></td>
+      <td class="n">${tot ? Math.round(100 * p.visitantes / tot) + "%" : "—"}</td><td class="n">${num1(p.personas_prom)}</td><td class="n">${p.personas_max ?? "—"}</td><td class="n">${p.hora_pico != null && p.visitantes ? rangoHora(p.hora_pico) : "—"}</td></tr>`; };
+  $("rpPeriodos").innerHTML = (per.manana || per.tarde || per.fuera) ? ["manana", "tarde", "fuera"].map(filaPer).join("") : `<tr><td colspan="7" class="vacio">Sin lecturas en estas fechas.</td></tr>`;
+  $("rpDias").innerHTML = nd ? d.por_dia.slice().reverse().map(x => `<tr><td>${fmtDiaIso(x.dia)}</td><td class="n">${x.manana.toLocaleString("es-PE")}</td><td class="n">${x.tarde.toLocaleString("es-PE")}</td>
+      <td class="n"><b>${x.total.toLocaleString("es-PE")}</b>${x.fuera ? `<div class="sub2">${x.fuera} fuera de horario</div>` : ""}</td><td class="n">${x.personas_max}</td><td class="n">${x.total ? rangoHora(x.hora_pico) : "—"}</td></tr>`).join("")
+    : `<tr><td colspan="6" class="vacio">Sin lecturas en estas fechas.</td></tr>`;
+  $("rpHoras").innerHTML = (d.por_hora || []).length ? d.por_hora.map(h => `<tr><td class="n">${rangoHora(h.h)}</td><td><span class="per"><i style="background:${COLOR_PER[h.periodo]}"></i>${NOMBRE_PER[h.periodo]}</span></td>
+      <td class="n"><b>${(+h.visitantes).toLocaleString("es-PE")}</b></td><td class="n">${num1(h.visitantes / Math.max(1, h.dias))}</td><td class="n">${num1(h.personas_prom)}</td><td class="n">${h.personas_max}</td></tr>`).join("")
+    : `<tr><td colspan="6" class="vacio">Sin lecturas en estas fechas.</td></tr>`;
+}
+// barras apiladas mañana (abajo) + tarde (arriba), una por día
+function graficaDias(svg, dias){
+  const W = 560, H = 200, iz = 40, de = 10, ar = 12, ab = 26;
+  if (!dias.length){ svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle">Sin lecturas en estas fechas</text>`; return; }
+  let y1 = Math.max(1, ...dias.map(x => x.manana + x.tarde)); const paso10 = Math.pow(10, Math.floor(Math.log10(y1))); y1 = Math.ceil(y1 / paso10) * paso10;
+  const ancho = (W - iz - de) / dias.length, Y = v => H - ab - v / y1 * (H - ar - ab);
+  let s = "";
+  for (let k = 0; k <= 4; k++){ const v = y1 * k / 4; s += `<line x1="${iz}" x2="${W-de}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rejilla)"/><text x="${iz-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}</text>`; }
+  const cada = Math.ceil(dias.length / 10);
+  dias.forEach((x, i) => { const cx = iz + i * ancho, bw = Math.max(2, ancho * .7), bx = cx + (ancho - bw) / 2;
+    s += `<rect x="${bx.toFixed(1)}" y="${Y(x.manana).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(0) - Y(x.manana)).toFixed(1)}" fill="var(--serie1)"><title>${fmtDiaIso(x.dia)} · mañana: ${x.manana}</title></rect>`;
+    s += `<rect x="${bx.toFixed(1)}" y="${Y(x.manana + x.tarde).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(x.manana) - Y(x.manana + x.tarde)).toFixed(1)}" fill="var(--serie2)"><title>${fmtDiaIso(x.dia)} · tarde: ${x.tarde}</title></rect>`;
+    if (i % cada === 0) s += `<text x="${(cx + ancho / 2).toFixed(1)}" y="${H-8}" text-anchor="middle">${x.dia.slice(8)}/${x.dia.slice(5, 7)}</text>`; });
+  svg.innerHTML = s;
+}
+$("rpCam").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; rpCam = b.dataset.p; cargarReporte(); });
+$("rpRango").addEventListener("click", ev => { const b = ev.target.closest("button[data-r]"); if (!b) return; [rpDesde, rpHasta] = rangoReporte(b.dataset.r);
+  [...$("rpRango").children].forEach(x => x.classList.toggle("on", x === b)); cargarReporte(); });
+for (const id of ["rpDesde", "rpHasta"]) $(id).addEventListener("change", () => { const a = $("rpDesde").value, b = $("rpHasta").value; if (!a || !b) return;
+  [rpDesde, rpHasta] = a <= b ? [a, b] : [b, a]; [...$("rpRango").children].forEach(x => x.classList.remove("on")); cargarReporte(); });
+$("rpExcel").addEventListener("click", () => {
+  const d = rpDatos, av = $("rpAviso");
+  if (!d){ av.hidden = false; av.className = "aviso-st gris"; av.textContent = "Todavía no hay datos para descargar."; return; }
+  const libro = libroExcel(), quien = rpCam === "piso" ? `Piso ${piso}` : info(rpCam).nombre;
+  const T = {negrita: 1, tam: 14, letra: AZUL}, TH = {negrita: 1, fondo: AZUL, letra: "FFFFFF", centro: 1, borde: "D5DCE6"}, TD = {borde: "E1E6EC"}, TDN = {borde: "E1E6EC", centro: 1};
+  const PER = {manana: "DCE6FA", tarde: "FBEBD5", fuera: "EEEEEE"};
+  // Hoja 1: resumen + por periodo + por día
+  const h1 = libro.hoja("Resumen"); let f = 0;
+  h1.celda(f++, 0, `Reporte de visitantes · ${quien}`, T);
+  h1.celda(f++, 0, `Del ${d.desde} al ${d.hasta} (hora de Perú) · mañana ${hh(d.apertura)}–${hh(d.corte)}, tarde ${hh(d.corte)}–${hh(d.cierre)}`, {letra: GRIS});
+  h1.celda(f++, 0, "Visitantes = llegadas estimadas (cada vez que el conteo de la cámara sube).", {letra: GRIS}); f++;
+  ["Periodo", "Horario", "Visitantes", "% del total", "Promedio a la vez", "Máximo a la vez", "Hora pico"].forEach((t, c) => h1.celda(f, c, t, TH)); f++;
+  for (const k of ["manana", "tarde", "fuera"]){ const p = d.periodos?.[k]; if (!p) continue; const st = {...TD, fondo: PER[k]};
+    h1.celda(f, 0, NOMBRE_PER[k], {...st, negrita: 1}); h1.celda(f, 1, k === "manana" ? `${hh(d.apertura)}–${hh(d.corte)}` : k === "tarde" ? `${hh(d.corte)}–${hh(d.cierre)}` : "fuera de horario", st);
+    h1.celda(f, 2, +p.visitantes || 0, {...st, centro: 1}); h1.celda(f, 3, d.total ? (p.visitantes || 0) / d.total : 0, {...st, centro: 1, num: "0%"});
+    h1.celda(f, 4, +p.personas_prom || 0, {...st, centro: 1, num: "0.0"}); h1.celda(f, 5, +p.personas_max || 0, {...st, centro: 1}); h1.celda(f, 6, p.visitantes ? rangoHora(p.hora_pico) : "—", {...st, centro: 1}); f++; }
+  h1.celda(f, 0, "TOTAL", {...TD, negrita: 1}); h1.celda(f, 2, d.total || 0, {...TDN, negrita: 1}); f += 2;
+  h1.celda(f++, 0, "Por día", {negrita: 1, tam: 12, letra: AZUL});
+  ["Fecha", "Mañana", "Tarde", "Fuera de horario", "Total del día", "Máximo a la vez", "Hora pico"].forEach((t, c) => h1.celda(f, c, t, TH)); f++;
+  for (const x of d.por_dia || []){ h1.celda(f, 0, x.dia, TD); h1.celda(f, 1, x.manana, {...TDN, fondo: PER.manana}); h1.celda(f, 2, x.tarde, {...TDN, fondo: PER.tarde});
+    h1.celda(f, 3, x.fuera, TDN); h1.celda(f, 4, x.total, {...TDN, negrita: 1}); h1.celda(f, 5, x.personas_max, TDN); h1.celda(f, 6, x.total ? rangoHora(x.hora_pico) : "—", TDN); f++; }
+  [16, 14, 12, 16, 16, 16, 16].forEach((w, c) => h1.ancho(c, w));
+  // Hoja 2: por hora
+  const h2 = libro.hoja("Por hora"); f = 0;
+  h2.celda(f++, 0, `Visitantes por hora · ${quien} · ${d.desde} a ${d.hasta}`, T); f++;
+  ["Hora", "Periodo", "Visitantes", "Promedio por día", "Promedio a la vez", "Máximo a la vez", "Días con datos"].forEach((t, c) => h2.celda(f, c, t, TH)); f++;
+  for (const h of d.por_hora || []){ const st = {...TDN, fondo: PER[h.periodo]};
+    h2.celda(f, 0, rangoHora(h.h), st); h2.celda(f, 1, NOMBRE_PER[h.periodo], st); h2.celda(f, 2, +h.visitantes, {...st, negrita: 1});
+    h2.celda(f, 3, +(h.visitantes / Math.max(1, h.dias)).toFixed(1), {...st, num: "0.0"}); h2.celda(f, 4, +h.personas_prom, {...st, num: "0.0"}); h2.celda(f, 5, h.personas_max, st); h2.celda(f, 6, h.dias, st); f++; }
+  [16, 16, 12, 16, 16, 16, 14].forEach((w, c) => h2.ancho(c, w));
+  // Hoja 3: detalle día x hora
+  const h3 = libro.hoja("Detalle día y hora"); f = 0;
+  ["Fecha", "Hora", "Periodo", "Visitantes", "Promedio a la vez", "Máximo a la vez", "Lecturas"].forEach((t, c) => h3.celda(f, c, t, TH)); f++;
+  for (const x of d.detalle || []){ const st = {...TDN, fondo: PER[x.periodo]};
+    h3.celda(f, 0, x.dia, st); h3.celda(f, 1, rangoHora(x.h), st); h3.celda(f, 2, NOMBRE_PER[x.periodo], st); h3.celda(f, 3, +x.visitantes, st);
+    h3.celda(f, 4, +x.personas_prom, {...st, num: "0.0"}); h3.celda(f, 5, x.personas_max, st); h3.celda(f, 6, x.lecturas, st); f++; }
+  [12, 16, 16, 12, 16, 16, 10].forEach((w, c) => h3.ancho(c, w));
+  const a = Object.assign(document.createElement("a"), {href: URL.createObjectURL(libro.blob()),
+    download: `reporte-visitantes-${rpCam === "piso" ? "piso" + piso : rpCam}-${d.desde}${d.desde !== d.hasta ? "_a_" + d.hasta : ""}.xlsx`});
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  av.hidden = false; av.className = "aviso-st ok"; av.textContent = "Excel listo: hojas Resumen (mañana/tarde y por día), Por hora y Detalle día y hora.";
+});
+// ======================================================================================
+
 // ---- selector de piso ----
 $("pisos").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
   piso = +b.dataset.piso; try { localStorage.setItem("piso", piso); } catch(e) {}
@@ -1387,11 +1932,13 @@ $("pisos").addEventListener("click", ev => { const b = ev.target.closest("button
   if (v === "estadisticas"){ pintarSelStats(); pintarStats(); }
   if (v === "estado"){ pintarSelEstado(); pintarEstadoDisp(); cargarEventos(); }
   if (v === "resumen") pintarResumen();
+  if (v === "zonas"){ ziSel = null; ziMapa = null; cancelarDibujo(); cargarZonas(); }
+  if (v === "reportes") cargarReporte();
   if (v === "envivo"){ pintarSelVivo(); reiniciarVivo("Conectando con la cámara…"); bucleVivo(); } });
 
-// ---- navegación (#dispositivos, #envivo, #estado, #estadisticas, #historial, #resumen, #mapa, #acerca) ----
+// ---- navegación (#dispositivos, #envivo, #estado, #estadisticas, #historial, #resumen, #mapa, #zonas, #reportes, #ajustes, #acerca) ----
 function mostrar(){
-  const v = (location.hash || "#dispositivos").slice(1), ok = ["dispositivos","envivo","estado","estadisticas","historial","resumen","mapa","acerca"].includes(v) ? v : "dispositivos";
+  const v = (location.hash || "#dispositivos").slice(1), ok = ["dispositivos","envivo","estado","estadisticas","historial","resumen","mapa","zonas","reportes","ajustes","acerca"].includes(v) ? v : "dispositivos";
   document.querySelectorAll("[data-vista]").forEach(s => s.hidden = s.dataset.vista !== ok);
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("activo", a.dataset.v === ok));
   if (ok === "historial") actualizarHistorial();
@@ -1399,6 +1946,9 @@ function mostrar(){
   if (ok === "estadisticas"){ pintarSelStats(); stUltPulsoVisto = -1; pintarStats(); }
   if (ok === "estado"){ pintarSelEstado(); pintarEstadoDisp(); cargarEventos(); }
   if (ok === "resumen") cargarResumen();
+  if (ok === "zonas") cargarZonas();
+  if (ok === "reportes") cargarReporte();
+  if (ok === "ajustes"){ pintarAjustes(); cargarAjustes().then(pintarAjustes); }
   if (ok === "envivo"){ pintarSelVivo(); if (!vivoCorriendo) reiniciarVivo("Conectando con la cámara…"); bucleVivo(); }
 }
 addEventListener("hashchange", mostrar);
@@ -1408,8 +1958,7 @@ function entrar(){
   $("login").hidden = true;
   actualizarEstado().then(mostrar);
   if (iniciado) return; iniciado = true;
-  setInterval(() => { if ($("login").hidden) actualizarEstado(); }, 5000);
-  setInterval(() => { if (!$("login").hidden) return; const v = location.hash.slice(1); if (v === "historial") actualizarHistorial(); if (v === "mapa") actualizarMapa(); if (v === "resumen" && (rsDia === hoyLima() || !rsDatos)) cargarResumen(); }, 60000);
+  cargarAjustes();   // trae la frecuencia de actualización elegida en Configuración y arranca los relojes
 }
 mostrar();
 if (sesion) entrar(); else pedirLogin();
