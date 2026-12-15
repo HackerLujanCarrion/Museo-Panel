@@ -148,8 +148,18 @@ svg.graf text{font:11px var(--f-num);fill:var(--tenue)}
 .lista-st dt{color:var(--tenue)}.lista-st dd{margin:0;font-variant-numeric:tabular-nums}
 .aviso-st{border-radius:var(--r-ctrl);padding:10px 14px;font-size:14px;margin-bottom:16px}
 .aviso-st.ok{background:var(--bien-fondo);color:var(--bien)}.aviso-st.mal{background:var(--mal-fondo);color:var(--mal)}.aviso-st.gris{background:var(--fila-hover);color:var(--tenue)}
-.mapa-caja{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:start}
-@media (max-width:760px){.mapa-caja{grid-template-columns:1fr}}
+.mapa-caja{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.escalas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.escala.ruido{background:linear-gradient(90deg,rgb(31,138,76),rgb(224,162,30),rgb(200,55,45))}
+.cierre{border-radius:var(--r-ctrl);padding:10px 12px;font-size:13px;margin:4px 0 14px;background:var(--fila-hover);color:var(--tenue)}
+.cierre b{display:block;color:var(--texto);font-size:14px;margin-bottom:2px}
+.cierre.ok{background:var(--bien-fondo)}.cierre.ok b{color:var(--bien)}
+.dias{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:260px;overflow-y:auto}
+.dias button{width:100%;text-align:left;border:1px solid var(--borde);background:var(--superficie);border-radius:var(--r-ctrl);padding:8px 10px;cursor:pointer;display:grid;gap:2px}
+.dias button:hover{border-color:var(--acento)}.dias button.on{border-color:var(--acento);background:var(--fila-hover)}
+.dias button span{font-size:12.5px;color:var(--tenue)}.dias b{font-weight:600;font-size:13.5px}
+.dias .vacio{padding:10px;font-size:13px;text-align:left}
+@media (max-width:900px){.mapa-caja{grid-template-columns:1fr}}
 canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1px solid var(--borde);background:var(--pista)}
 .escala{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c0),var(--c1),var(--c2),var(--c3));margin:8px 0 4px}
 .escala-t{display:flex;justify-content:space-between;font-size:12px;color:var(--tenue)}
@@ -173,6 +183,7 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
 .registro li.vacio{display:block;padding:24px 8px;color:var(--tenue);text-align:center}
 .subtitulo{margin:24px 0 10px;font:600 15px var(--f-titulo)}
 .nota{color:var(--tenue);font-size:13px;margin:12px 0 0;max-width:80ch}
+.fecha select{border:1px solid var(--borde);background:var(--superficie);border-radius:var(--r-ctrl);padding:7px 10px;height:100%}
 .fecha input{border:1px solid var(--borde);background:var(--superficie);border-radius:var(--r-ctrl);padding:6px 10px;height:100%}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .acerca{max-width:920px}
@@ -376,12 +387,29 @@ canvas{width:100%;height:auto;display:block;border-radius:var(--r-ctrl);border:1
     <!-- MAPA -->
     <section data-vista="mapa" hidden>
       <div class="titulo-vista"><h2>Mapa de calor</h2><div class="grupo" id="selPlaca"></div></div>
+      <div class="filtros">
+        <div class="grupo" id="mpRango"><button class="btn on" data-r="ahora">Ahora</button><button class="btn" data-r="0">Hoy</button><button class="btn" data-r="1">Ayer</button>
+          <label class="fecha"><span class="oculto">Elegir día</span><input type="date" id="mpFecha"></label></div>
+        <div class="grupo excel"><label class="fecha"><span class="oculto">Días para el Excel</span><select id="mpExcelDias"><option value="este">Este día</option><option value="7" selected>Últimos 7 días</option><option value="14">Últimos 14 días</option><option value="30">Últimos 30 días</option></select></label><button class="btn" id="mpExcel" title="Un archivo de Excel con el mapa de calor pintado, una hoja por día"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar Excel</button></div>
+        <div class="grupo" id="mpModo"><button class="btn on" data-m="ruido">Zona de la cámara</button><button class="btn" data-m="ambos">Ver también dónde estuvo la gente</button></div>
+      </div>
+      <div class="aviso-st gris" id="mpAviso" hidden></div>
       <div class="mapa-caja">
-        <canvas id="lienzo" width="640" height="480" aria-label="Mapa de calor"></canvas>
+        <div>
+          <canvas id="lienzo" width="640" height="520" aria-label="Mapa de calor de personas y ruido"></canvas>
+          <div class="escalas">
+            <div id="mpEscalaGente" hidden><div class="escala"></div><div class="escala-t"><span>poca gente</span><span>mucho tiempo</span></div></div>
+            <div><div class="escala ruido"></div><div class="escala-t"><span>40 dB tranquilo</span><span>60</span><span>80 dB fuerte</span></div></div>
+          </div>
+        </div>
         <div class="panel">
           <h3 id="mapaTitulo">—</h3>
-          <p class="sub" id="mapaNota">Dónde estuvo la gente en las últimas 24 h, visto desde la cámara.</p>
-          <div class="escala"></div><div class="escala-t"><span>poco</span><span>mucho tiempo</span></div>
+          <p class="sub" id="mapaNota">Visto desde la cámara: abajo está la pared donde va la cámara y arriba el fondo de la sala.</p>
+          <div class="cierre" id="mpCierre" hidden></div>
+          <dl class="lista-st" id="mpResumen"></dl>
+          <h3 style="margin-top:18px">Días cerrados</h3>
+          <p class="sub">Se guardan solos cuando la cámara se va a dormir al cierre del museo.</p>
+          <ul class="dias" id="mpDias"><li class="vacio">—</li></ul>
         </div>
       </div>
     </section>
@@ -544,6 +572,26 @@ const demo = (() => {
             llegadas:Math.round(n*9 + az()*6), ruido_db:+(44 + n*3.4 + az()*2).toFixed(1), ruido_pico:+(60 + n*4 + az()*8).toFixed(1)}); } }
       return {dia, zona:"America/Lima", placas}; },
     ver_foto({placa}){ return {placa, hora:ahora() + Math.random(), edad_ms:300 + Math.round(Math.random()*400), jpeg:fotoDemo(placa)}; },
+    mapa_dia({placa, dia, horas}){ const b = this.mapa({placa}), sc = horas ? .06 : 1;
+      b.rejilla = b.rejilla.map(f => f.map(n => Math.round(n*sc))); b.total = b.rejilla.flat().reduce((a,c) => a+c, 0);
+      const hoy = !dia || dia === new Date().toLocaleDateString("en-CA", {timeZone:"America/Lima"}), t = ahora(), base = placa === "sala2" ? 61 : 54;
+      const dIni = Math.floor(t/86400)*86400 + 14*3600;
+      b.resumen = {lecturas: horas ? 340 : 2900, primera: horas ? t-3600 : dIni, ultima: horas || hoy ? t : dIni + 9*3600, personas_max: 7, personas_prom: 2.4,
+        ruido_prom: base + (dia ? dia.charCodeAt(9) % 5 : 0), ruido_max: base + 21, ruido_con_gente: base + 3, ruido_sin_gente: base - 9};
+      const fx = b.resumen.personas_prom * b.resumen.lecturas / Math.max(1, b.total);   // posiciones coherentes con el conteo
+      b.rejilla = b.rejilla.map(f => f.map(n => Math.round(n*fx))); b.total = b.rejilla.flat().reduce((x,c) => x+c, 0);
+      b.cierre = !horas && !hoy ? {hora: dIni + 9*3600 + 40} : null; b.dia = horas ? null : dia; return b; },
+    minutos_dia({placa, dia}){ const out = [], hoy = dia === new Date().toLocaleDateString("en-CA", {timeZone:"America/Lima"});
+      const fin = hoy ? Math.min(18*60, Math.floor((Date.now()/1000 - 5*3600) % 86400 / 60)) : 18*60;
+      let s = [...dia].reduce((a, c) => a + c.charCodeAt(0), 0) + (placa === "sala2" ? 7 : 0); const az = () => (s = (s*16807) % 2147483647) / 2147483647;
+      for (let t = 9*60; t < fin; t++){ const n = Math.max(0, 2.4*(1 + Math.sin((t - 540)/480*Math.PI))*(.6 + az()*.8) + Math.sin(t/7));
+        out.push({m: String(Math.floor(t/60)).padStart(2,"0") + ":" + String(t%60).padStart(2,"0"), lecturas: 6, personas: +n.toFixed(1),
+          personas_max: Math.ceil(n + az()*1.5), ruido_db: +(46 + n*3.5 + az()*3).toFixed(1), ruido_pico: +(56 + n*4.5 + az()*8).toFixed(1)}); }
+      return out; },
+    resumenes_lista({placa}){ const out = [], base = placa === "sala2" ? 61 : 54;
+      for (let k = 1; k <= 6; k++){ const d = new Date(Date.now() - k*86400000).toLocaleDateString("en-CA", {timeZone:"America/Lima"});
+        out.push({dia: d, hora_cierre: Math.floor(Date.now()/1000) - k*86400, total: 2600, resumen: {ruido_prom: base + d.charCodeAt(9) % 5, personas_max: 5 + k % 3}}); }
+      return out; },
     mapa({placa}){ const rej = Array.from({length:12}, () => Array(16).fill(0)); let total = 0;
       let s = placa === "sala1" ? 7 : 13; const az = () => (s = (s*16807) % 2147483647) / 2147483647;
       for (let k = 0; k < 2600; k++){ const [ox,oy] = objetos[placa][Math.floor(az()*objetos[placa].length)];
@@ -623,6 +671,7 @@ async function actualizarEstado(){
     $("pildoraTxt").textContent = modoDemo ? "Vista de ejemplo · datos simulados" : `${n} de ${nombres.length} cámaras en línea`;
     pintarPlacas();
     if (location.hash === "#estadisticas"){ pintarSelStats(); pintarStats(); }
+    if (location.hash === "#mapa" && mpRango === "ahora"){ dibujarMapa(); pintarPanelMapa(); }
     if (location.hash === "#estado"){ pintarSelEstado(); if (!edEventos || Date.now() - edPedido > 60000) cargarEventos(); pintarEstadoDisp(); }
   }catch(e){
     $("reloj").textContent = "Sin conexión con Supabase. Reintentando…";
@@ -662,30 +711,342 @@ async function actualizarHistorial(){
 $("rangos").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; horas = +b.dataset.h;
   [...$("rangos").children].forEach(x => x.classList.toggle("on", x === b)); actualizarHistorial(); });
 
-// ---- vista Mapa ----
+// ---- vista Mapa (personas + ruido alrededor de la cámara) ----
+// Personas: rejilla 16x12 de dónde estuvo la gente, vista desde la cámara.
+// Ruido: el micrófono está EN la cámara, así que se dibuja como una mancha alrededor de ella
+// (abajo al centro, en la pared): más ruido = más grande y más roja.
+let mpRango = "ahora", mpDia = null, mpModo = "ruido", mpDatos = null, mpDias = null, mpDiasDe = null, mpViejo = false;
 function mezclar(f){ const cs = getComputedStyle(document.documentElement);
   const pal = ["--c0","--c1","--c2","--c3"].map(v => cs.getPropertyValue(v).trim());
   const rgb = h => { const x = h.replace("#",""); return [0,2,4].map(i => parseInt(x.substr(i,2),16)); };
   const c = pal.map(rgb), x = f*(c.length-1), i = Math.min(Math.floor(x), c.length-2), t = x-i;
   return `rgb(${c[i].map((v,k) => Math.round(v + (c[i+1][k]-v)*t)).join(",")})`; }
+// color del ruido: verde (≤45 dB) -> ámbar (60) -> rojo (≥75)
+function colorRuido(db){ const P = [[45,[31,138,76]],[60,[224,162,30]],[75,[200,55,45]]];
+  if (db <= P[0][0]) return P[0][1]; if (db >= P[2][0]) return P[2][1];
+  const i = db < P[1][0] ? 0 : 1, t = (db - P[i][0]) / (P[i+1][0] - P[i][0]);
+  return P[i][1].map((v,k) => Math.round(v + (P[i+1][1][k] - v) * t)); }
+const radioRuido = (db, H) => H * (0.18 + 0.92 * Math.min(1, Math.max(0, (db - 38) / (85 - 38))));
+const ZONA_FILA = ["al fondo", "al medio", "cerca de la cámara"], ZONA_COL = ["a la izquierda", "al centro", "a la derecha"];
+const zonaDe = (f, k) => `${ZONA_FILA[Math.min(2, Math.floor(f / 4))]}, ${ZONA_COL[Math.min(2, Math.floor(k / 5.34))]}`;
+function dibujarMapa(){
+  const cv = $("lienzo"), g = cv.getContext("2d"), W = cv.width, H = cv.height, piso0 = H - 40;   // 40 px abajo = pared
+  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+  g.clearRect(0, 0, W, H); g.fillStyle = v("--pista"); g.fillRect(0, 0, W, piso0);
+  const m = mpDatos;
+  // 1) personas
+  if (m && mpModo !== "ruido"){
+    const w = W / m.columnas, h = piso0 / m.filas, max = Math.max(1, ...m.rejilla.flat());
+    m.rejilla.forEach((fila, y) => fila.forEach((n, x) => { if (!n) return; g.fillStyle = mezclar(Math.sqrt(n / max)); g.fillRect(x*w, y*h, w+.5, h+.5); }));
+  }
+  $("mpEscalaGente").hidden = mpModo === "ruido";
+  if (mpModo !== "ruido"){ g.strokeStyle = "rgba(128,128,128,.15)"; g.lineWidth = 1;
+  for (let x = 1; x < 16; x++){ g.beginPath(); g.moveTo(x*W/16, 0); g.lineTo(x*W/16, piso0); g.stroke(); }
+  for (let y = 1; y < 12; y++){ g.beginPath(); g.moveTo(0, y*piso0/12); g.lineTo(W, y*piso0/12); g.stroke(); } }
+  // 2) ruido alrededor de la cámara
+  const cx = W / 2, cy = piso0, r = ruidoMapa();
+  if (r.db != null && mpModo !== "personas"){
+    const [R, G, B] = colorRuido(r.db), rad = radioRuido(r.db, piso0);
+    const gr = g.createRadialGradient(cx, cy, 6, cx, cy, rad);
+    gr.addColorStop(0, `rgba(${R},${G},${B},.92)`); gr.addColorStop(.5, `rgba(${R},${G},${B},.55)`); gr.addColorStop(.85, `rgba(${R},${G},${B},.22)`); gr.addColorStop(1, `rgba(${R},${G},${B},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, rad, Math.PI, 2*Math.PI); g.closePath(); g.fill();
+    // ondas de sonido que salen de la cámara (se ven aunque haya personas debajo)
+    g.strokeStyle = `rgb(${R},${G},${B})`;
+    [.35, .6, .85].forEach((f, i) => { g.globalAlpha = .9 - i*.25; g.lineWidth = 3 - i*.6; g.beginPath(); g.arc(cx, cy, rad*f, Math.PI*1.08, Math.PI*1.92); g.stroke(); });
+    g.globalAlpha = 1;
+    if (r.pico != null){ const [r2, g2, b2] = colorRuido(r.pico), rp = radioRuido(r.pico, piso0);
+      g.setLineDash([6, 5]); g.strokeStyle = `rgb(${r2},${g2},${b2})`; g.lineWidth = 2;
+      g.beginPath(); g.arc(cx, cy, rp, Math.PI, 2*Math.PI); g.stroke(); g.setLineDash([]);
+      const tx = `pico ${r.pico.toFixed(0)} dB`, ang = Math.PI*1.82, px = Math.min(W - 52, cx + Math.cos(ang)*rp), py = Math.max(14, cy + Math.sin(ang)*rp);
+      g.font = "600 12px " + v("--f-texto"); const wt = g.measureText(tx).width + 14;
+      g.fillStyle = "rgba(255,255,255,.92)"; g.beginPath(); g.roundRect(px - wt/2, py - 11, wt, 22, 11); g.fill();
+      g.fillStyle = `rgb(${r2},${g2},${b2})`; g.textAlign = "center"; g.fillText(tx, px, py + 4); }
+    // etiqueta del nivel, en una pastilla blanca sobre la cámara
+    const t1 = `${r.db.toFixed(1)} dB · ${nivelRuido(r.db)[1]}`;
+    g.font = "700 17px " + v("--f-texto"); const w1 = g.measureText(t1).width; g.font = "500 12px " + v("--f-texto"); const w2 = g.measureText(r.que).width;
+    const wp = Math.max(w1, w2) + 28;
+    g.fillStyle = "rgba(255,255,255,.95)"; g.strokeStyle = `rgb(${R},${G},${B})`; g.lineWidth = 2;
+    g.beginPath(); g.roundRect(cx - wp/2, cy - 66, wp, 50, 10); g.fill(); g.stroke();
+    g.textAlign = "center"; g.font = "700 17px " + v("--f-texto"); g.fillStyle = `rgb(${R},${G},${B})`; g.fillText(t1, cx, cy - 44);
+    g.font = "500 12px " + v("--f-texto"); g.fillStyle = v("--tenue"); g.fillText(r.que, cx, cy - 26);
+  }
+  // 3) cuántas personas (complemento): pastilla arriba a la izquierda
+  const pe = personasMapa();
+  if (pe){
+    g.font = "700 26px " + v("--f-texto"); const wn = g.measureText(pe.n).width;
+    g.font = "500 12px " + v("--f-texto"); const ws = g.measureText(pe.sub).width, wl = g.measureText(pe.que).width;
+    const wb = Math.max(wn + 46 + wl, ws) + 26;
+    g.fillStyle = "rgba(255,255,255,.95)"; g.strokeStyle = v("--acento"); g.lineWidth = 2;
+    g.beginPath(); g.roundRect(12, 12, wb, 62, 10); g.fill(); g.stroke();
+    // icono de persona
+    g.fillStyle = v("--acento"); g.beginPath(); g.arc(34, 31, 6, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(24, 50); g.quadraticCurveTo(34, 34, 44, 50); g.closePath(); g.fill();
+    g.textAlign = "left"; g.font = "700 26px " + v("--f-texto"); g.fillStyle = v("--texto"); g.fillText(pe.n, 54, 48);
+    g.font = "600 13px " + v("--f-texto"); g.fillStyle = v("--acento"); g.fillText(pe.que, 54 + wn + 8, 47);
+    g.font = "500 12px " + v("--f-texto"); g.fillStyle = v("--tenue"); g.fillText(pe.sub, 24, 66);
+  }
+  // 3) pared y cámara
+  g.fillStyle = v("--borde"); g.fillRect(0, piso0, W, H - piso0);
+  g.fillStyle = v("--tenue"); g.font = "500 12px " + v("--f-texto"); g.textAlign = "left"; g.fillText("pared", 10, piso0 + 25);
+  g.textAlign = "right"; g.fillText("arriba = fondo de la sala", W - 10, piso0 + 25);
+  g.fillStyle = v("--menu-fondo"); g.beginPath(); g.roundRect(cx - 22, piso0 + 6, 44, 26, 5); g.fill();
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(cx, piso0 + 19, 7, 0, 7); g.fill(); g.fillStyle = v("--menu-fondo"); g.beginPath(); g.arc(cx, piso0 + 19, 3.5, 0, 7); g.fill();
+}
+// cuántas personas se muestran: "Ahora" = las del último reporte; un día = máximo y promedio
+function personasMapa(){
+  if (mpRango === "ahora"){ const p = ultimoEstado?.placas.find(x => x.placa === placaMapa); if (!p) return null;
+    return {n: String(p.personas), que: p.personas === 1 ? "persona ahora" : "personas ahora", sub: p.en_linea ? `máximo visto a la vez: ${p.personas_max ?? "—"}` : "último dato (sin señal)"}; }
+  const s = mpDatos?.resumen; if (!s || !s.lecturas) return null;
+  return {n: String(s.personas_max ?? 0), que: "máximo a la vez", sub: `en promedio ${num1(s.personas_prom)} personas durante el día`};
+}
+// qué ruido se dibuja: "Ahora" = el del último reporte (en vivo); un día = el promedio de ese día
+function ruidoMapa(){
+  if (mpRango === "ahora"){ const p = ultimoEstado?.placas.find(x => x.placa === placaMapa);
+    if (!p || p.ruido_db == null) return {db:null};
+    return {db: p.ruido_leq ?? p.ruido_db, pico: p.ruido_pico ?? null, que: p.en_linea ? "ahora · promedio del último minuto" : "último dato (sin señal)"}; }
+  const s = mpDatos?.resumen; if (!s || s.ruido_prom == null) return {db:null};
+  return {db: +s.ruido_prom, pico: s.ruido_max != null ? +s.ruido_max : null, que: "promedio del día"};
+}
+function pintarPanelMapa(){
+  const m = mpDatos, dl = $("mpResumen"), ci = $("mpCierre");
+  $("mapaTitulo").textContent = placaMapa ? info(placaMapa).nombre + (mpRango === "ahora" ? " · ahora" : " · " + (mpDia === hoyLima() ? "hoy" : fmtDiaIso(mpDia))) : `Piso ${piso}`;
+  if (!m){ dl.innerHTML = ""; ci.hidden = true; return; }
+  const s = m.resumen || {}, lista = (k, x) => `<dt>${k}</dt><dd>${x}</dd>`;
+  let top = null; m.rejilla.forEach((fila, f) => fila.forEach((n, k) => { if (n && (!top || n > top.n)) top = {n, f, k}; }));
+  if (mpRango === "ahora"){ ci.hidden = true; }
+  else if (m.cierre){ ci.hidden = false; ci.className = "cierre ok"; ci.innerHTML = `<b>Resumen final del día</b>La cámara se fue a dormir a las ${fmtHoraSeg(m.cierre.hora).slice(0,5)} y guardó este resumen.`; }
+  else if (mpDia === hoyLima()){ ci.hidden = false; ci.className = "cierre"; ci.innerHTML = `<b>Día en curso</b>El resumen final se guarda solo cuando la cámara se duerme al cierre del museo.`; }
+  else { ci.hidden = false; ci.className = "cierre"; ci.innerHTML = `<b>Sin cierre guardado</b>Ese día la cámara no avisó al dormir (firmware anterior o sin WiFi). Los datos de abajo se calculan igual.`; }
+  const r = ruidoMapa();
+  dl.innerHTML = !s.lecturas && mpRango !== "ahora" ? `<dt>Datos</dt><dd>Ninguna lectura ${mpDia === hoyLima() ? "todavía hoy" : "ese día"}.</dd>` :
+    (mpRango === "ahora" && personasMapa() ? lista("Personas ahora", `<b>${personasMapa().n}</b>`) : "") +
+    (mpRango !== "ahora" && s.personas_prom != null ? lista("Personas en promedio", num1(s.personas_prom)) : "") +
+    (mpRango === "ahora" ? lista("Ruido ahora", r.db != null ? `<b style="color:${nivelRuido(r.db)[0]}">${num1(r.db)} dB</b> · ${nivelRuido(r.db)[1]}` : "—") : "") +
+    lista("Horario con datos", s.primera ? `${fmtHoraSeg(s.primera).slice(0,5)} – ${fmtHoraSeg(s.ultima).slice(0,5)}` : "—") +
+    lista("Máximo a la vez", s.personas_max ?? "—") +
+    lista("Zona con más gente", top ? zonaDe(top.f, top.k) : "nadie") +
+    lista("Ruido promedio", s.ruido_prom != null ? `<b style="color:${nivelRuido(+s.ruido_prom)[0]}">${num1(s.ruido_prom)} dB</b> · ${nivelRuido(+s.ruido_prom)[1]}` : "—") +
+    lista("Ruido más fuerte", s.ruido_max != null ? num1(s.ruido_max) + " dB" : "—") +
+    lista("Con gente / sin gente", `${s.ruido_con_gente != null ? num1(s.ruido_con_gente) + " dB" : "—"} / ${s.ruido_sin_gente != null ? num1(s.ruido_sin_gente) + " dB" : "—"}`) +
+    lista("Posiciones", (m.total ?? 0).toLocaleString("es-PE"));
+  $("mapaNota").textContent = mpRango === "ahora" ? "Zona de la cámara: abajo está la pared con la cámara. La mancha crece y se pone roja con más ruido; arriba a la izquierda, cuántas personas hay."
+                                                 : "Ruido promedio del día alrededor de la cámara (la línea punteada es el pico) y cuántas personas hubo.";
+}
+function pintarDiasMapa(){
+  const ul = $("mpDias");
+  if (!mpDias){ ul.innerHTML = `<li class="vacio">${mpViejo ? "Falta correr mapa-ruido.sql en Supabase." : "—"}</li>`; return; }
+  ul.innerHTML = mpDias.length ? mpDias.slice(0, 14).map(d => `<li><button class="${mpRango !== "ahora" && d.dia === mpDia ? "on" : ""}" data-dia="${d.dia}"><b>${fmtDiaIso(d.dia)}</b><span>${d.resumen?.ruido_prom != null ? num1(d.resumen.ruido_prom) + " dB" : "—"} · máx ${d.resumen?.personas_max ?? "—"} pers.</span></button></li>`).join("")
+    : `<li class="vacio">Todavía ningún día cerrado. Aparecerá cuando la cámara se duerma al cierre.</li>`;
+}
 async function actualizarMapa(){
   const delPiso = nombres.filter(n => info(n).piso === piso);
-  if (!delPiso.includes(placaMapa)) placaMapa = delPiso[0] || null;
+  if (!delPiso.includes(placaMapa)){ placaMapa = delPiso[0] || null; mpDatos = null; }
   $("selPlaca").innerHTML = delPiso.map(n => `<button class="btn ${n===placaMapa?"on":""}" data-p="${esc(n)}">${esc(info(n).nombre)}</button>`).join("");
-  if (!placaMapa){ const cv = $("lienzo"); cv.getContext("2d").clearRect(0,0,cv.width,cv.height);
-    $("mapaTitulo").textContent = `Piso ${piso}`; $("mapaNota").textContent = `Todavía no hay cámaras en el piso ${piso}.`; return; }
-  try{ const m = await api("mapa", {placa:placaMapa, horas:24});
-    const cv = $("lienzo"), g = cv.getContext("2d"), w = cv.width/m.columnas, h = cv.height/m.filas, max = Math.max(1, ...m.rejilla.flat());
-    g.clearRect(0,0,cv.width,cv.height);
-    m.rejilla.forEach((fila,y) => fila.forEach((v,x) => { g.fillStyle = mezclar(Math.sqrt(v/max)); g.fillRect(x*w, y*h, w+.5, h+.5); }));
-    g.strokeStyle = "rgba(128,128,128,.15)"; g.lineWidth = 1;
-    for (let x = 1; x < m.columnas; x++){ g.beginPath(); g.moveTo(x*w,0); g.lineTo(x*w,cv.height); g.stroke(); }
-    for (let y = 1; y < m.filas; y++){ g.beginPath(); g.moveTo(0,y*h); g.lineTo(cv.width,y*h); g.stroke(); }
-    $("mapaTitulo").textContent = info(placaMapa).nombre;
-    $("mapaNota").textContent = `${m.total.toLocaleString("es-PE")} posiciones guardadas en las últimas 24 h. Las zonas cálidas son donde más tiempo se quedó la gente.`;
-  }catch(e){}
+  if (!mpDia) mpDia = hoyLima();
+  $("mpFecha").max = hoyLima(); $("mpFecha").value = mpRango === "ahora" ? "" : mpDia;
+  [...$("mpRango").querySelectorAll("button")].forEach(b => b.classList.toggle("on", b.dataset.r === "ahora" ? mpRango === "ahora" : mpRango !== "ahora" && diaMenos(hoyLima(), +b.dataset.r) === mpDia));
+  if (!placaMapa){ mpDatos = null; dibujarMapa(); pintarPanelMapa(); $("mapaNota").textContent = `Todavía no hay cámaras en el piso ${piso}.`; return; }
+  const pedido = placaMapa + mpRango + mpDia;
+  try {
+    const m = mpRango === "ahora" ? await api("mapa_dia", {placa: placaMapa, horas: 1}) : await api("mapa_dia", {placa: placaMapa, dia: mpDia});
+    if (pedido !== placaMapa + mpRango + mpDia) return;
+    mpDatos = m; mpViejo = false; $("mpAviso").hidden = true;
+  } catch(e){
+    if (pedido !== placaMapa + mpRango + mpDia) return;
+    if (/404|PGRST|HTTP 4/.test(e.message)){   // falta el SQL nuevo: se usa el mapa de antes (24 h, sin resumen)
+      mpViejo = true; $("mpAviso").hidden = false; $("mpAviso").className = "aviso-st mal";
+      $("mpAviso").innerHTML = "Para ver el ruido por día y el resumen al dormir falta correr <b>mapa-ruido.sql</b> en Supabase. Mientras tanto se muestran las últimas 24 h.";
+      try { mpDatos = await api("mapa", {placa: placaMapa, horas: 24}); } catch(e2){ mpDatos = null; }
+    } else return;
+  }
+  dibujarMapa(); pintarPanelMapa();
+  if (!mpViejo && (mpDiasDe !== placaMapa || !mpDias)){ mpDiasDe = placaMapa;
+    try { mpDias = await api("resumenes_lista", {placa: placaMapa, dias: 30}); } catch(e){ mpDias = null; } }
+  pintarDiasMapa();
 }
-$("selPlaca").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; placaMapa = b.dataset.p; actualizarMapa(); });
+$("selPlaca").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; placaMapa = b.dataset.p; mpDatos = null; mpDias = null; actualizarMapa(); });
+$("mpRango").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.r === "ahora") mpRango = "ahora"; else { mpRango = "dia"; mpDia = diaMenos(hoyLima(), +b.dataset.r); } actualizarMapa(); });
+$("mpFecha").addEventListener("change", () => { if ($("mpFecha").value){ mpRango = "dia"; mpDia = $("mpFecha").value; actualizarMapa(); } });
+$("mpModo").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; mpModo = b.dataset.m;
+  [...$("mpModo").children].forEach(x => x.classList.toggle("on", x === b)); dibujarMapa(); });
+$("mpDias").addEventListener("click", ev => { const b = ev.target.closest("button[data-dia]"); if (!b) return; mpRango = "dia"; mpDia = b.dataset.dia; actualizarMapa(); });
+
+// ---- Excel del mapa de calor (se arma en el navegador, sin librerías) ----
+// Hoja "Resumen" con todos los días + una hoja por día con: zona de la cámara (ruido),
+// dónde estuvo la gente, ruido por zona y la tabla por hora. Las celdas van pintadas.
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipear(archivos){   // ZIP sin compresión (método "store"): Excel lo abre igual
+  const enc = new TextEncoder(), partes = [], central = []; let off = 0;
+  for (const [nombre, texto] of archivos){
+    const n = enc.encode(nombre), d = enc.encode(texto), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    partes.push(h, n, d); central.push(c, n); off += 30 + n.length + d.length;
+  }
+  const tamC = central.reduce((a, x) => a + x.byteLength, 0), fin = new DataView(new ArrayBuffer(22));
+  fin.setUint32(0, 0x06054b50, true); fin.setUint16(8, archivos.length, true); fin.setUint16(10, archivos.length, true); fin.setUint32(12, tamC, true); fin.setUint32(16, off, true);
+  return new Blob([...partes, ...central, fin].map(x => x.buffer ? new Uint8Array(x.buffer, x.byteOffset || 0, x.byteLength) : x),
+                  {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+const xmlEsc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const colLetra = n => { let s = ""; n++; while (n){ const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+const hex = rgb => rgb.map(v => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
+const rgbDe = css => (css.match(/\d+/g) || [0,0,0]).slice(0, 3).map(Number);
+const mezclaBlanco = (rgb, a, fondo = [243,245,248]) => rgb.map((v, i) => fondo[i] + (v - fondo[i]) * a);
+function libroExcel(){
+  const estilos = [], idx = new Map(), hojas = [];
+  // estilo: {fondo:"RRGGBB", letra:"RRGGBB", negrita, tam, centro, borde:"RRGGBB", num:"0.0", ajustar}
+  const est = (o = {}) => { const k = JSON.stringify(o); if (!idx.has(k)){ idx.set(k, estilos.length + 1); estilos.push(o); } return idx.get(k); };
+  function hoja(nombre){
+    const filas = new Map(), altos = {}, anchos = {}, uniones = [];
+    const h = {nombre: nombre.replace(/[\\/?*\[\]:]/g, "-").slice(0, 31),
+      celda(f, c, v, o){ if (!filas.has(f)) filas.set(f, new Map()); filas.get(f).set(c, {v, s: o ? est(o) : 0}); },
+      alto(f, pt){ altos[f] = pt; }, ancho(c, w){ anchos[c] = w; },
+      unir(f1, c1, f2, c2){ uniones.push(`${colLetra(c1)}${f1 + 1}:${colLetra(c2)}${f2 + 1}`); },
+      xml(){
+        const cols = Object.keys(anchos).map(Number).sort((a, b) => a - b).map(c => `<col min="${c+1}" max="${c+1}" width="${anchos[c]}" customWidth="1"/>`).join("");
+        const fs = [...new Set([...filas.keys(), ...Object.keys(altos).map(Number)])].sort((a, b) => a - b);
+        const rows = fs.map(f => { const cs = filas.get(f) || new Map();
+          const celdas = [...cs.keys()].sort((a, b) => a - b).map(c => { const {v, s} = cs.get(c), r = colLetra(c) + (f + 1);
+            if (v == null || v === "") return `<c r="${r}" s="${s}"/>`;
+            return typeof v === "number" ? `<c r="${r}" s="${s}"><v>${v}</v></c>` : `<c r="${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`; }).join("");
+          return `<row r="${f+1}"${altos[f] ? ` ht="${altos[f]}" customHeight="1"` : ""}>${celdas}</row>`; }).join("");
+        return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="16"/>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${rows}</sheetData>${uniones.length ? `<mergeCells count="${uniones.length}">${uniones.map(u => `<mergeCell ref="${u}"/>`).join("")}</mergeCells>` : ""}<pageSetup orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+      }};
+    hojas.push(h); return h;
+  }
+  function blob(){
+    const fuentes = [], fondos = [], bordes = [], fmts = [], xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+    const id = (lista, x) => { let i = lista.indexOf(x); if (i < 0){ lista.push(x); i = lista.length - 1; } return i; };
+    for (const o of estilos){
+      const fu = 1 + id(fuentes, `<font>${o.negrita ? "<b/>" : ""}<sz val="${o.tam || 11}"/><color rgb="FF${o.letra || "1C2430"}"/><name val="Calibri"/></font>`);
+      const fo = o.fondo ? 2 + id(fondos, `<fill><patternFill patternType="solid"><fgColor rgb="FF${o.fondo}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+      const bo = o.borde ? 1 + id(bordes, `<border>${["left","right","top","bottom"].map(l => `<${l} style="${o.bordeGrueso ? "medium" : "thin"}"><color rgb="FF${o.borde}"/></${l}>`).join("")}<diagonal/></border>`) : 0;
+      const nf = o.num ? 164 + id(fmts, o.num) : 0;
+      xfs.push(`<xf numFmtId="${nf}" fontId="${fu}" fillId="${fo}" borderId="${bo}" xfId="0" applyFont="1"${fo ? ' applyFill="1"' : ""}${bo ? ' applyBorder="1"' : ""}${nf ? ' applyNumberFormat="1"' : ""} applyAlignment="1"><alignment vertical="center"${o.centro ? ' horizontal="center"' : ""}${o.ajustar ? ' wrapText="1"' : ""}/></xf>`);
+    }
+    const estilosXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+      (fmts.length ? `<numFmts count="${fmts.length}">${fmts.map((f, i) => `<numFmt numFmtId="${164+i}" formatCode="${xmlEsc(f)}"/>`).join("")}</numFmts>` : "") +
+      `<fonts count="${fuentes.length + 1}"><font><sz val="11"/><color rgb="FF1C2430"/><name val="Calibri"/></font>${fuentes.join("")}</fonts>` +
+      `<fills count="${fondos.length + 2}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fondos.join("")}</fills>` +
+      `<borders count="${bordes.length + 1}"><border><left/><right/><top/><bottom/><diagonal/></border>${bordes.join("")}</borders>` +
+      `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs>` +
+      `<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    const archivos = [
+      ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${hojas.map((h, i) => `<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${hojas.map((h, i) => `<sheet name="${xmlEsc(h.nombre)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${hojas.map((h, i) => `<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", estilosXml],
+      ...hojas.map((h, i) => [`xl/worksheets/sheet${i+1}.xml`, h.xml()])];
+    return zipear(archivos);
+  }
+  return {hoja, blob};
+}
+const AZUL = "001C58", GRIS = "647083", FONDO = "F3F5F8";
+function hojaDia(libro, placa, m, horasDia){
+  const s = m.resumen || {}, h = libro.hoja(m.dia), G0 = 1;   // la rejilla va de la columna B (1) a la Q (16)
+  h.ancho(0, 30); for (let c = 1; c <= 16; c++) h.ancho(c, 4.6);
+  let f = 0;
+  h.celda(f, 0, `${info(placa).nombre} · ${fmtDiaIso(m.dia)} ${m.dia.slice(0, 4)}`, {negrita:1, tam:16, letra:AZUL}); h.alto(f, 26); f++;
+  h.celda(f, 0, m.cierre ? `Resumen final guardado cuando la cámara se fue a dormir (${fmtHoraSeg(m.cierre.hora).slice(0,5)}).` : "Sin cierre guardado ese día: datos calculados de las lecturas.", {letra: m.cierre ? "1F8A4C" : GRIS}); f += 2;
+  let top = null; m.rejilla.forEach((fila, a) => fila.forEach((n, k) => { if (n && (!top || n > top.n)) top = {n, f:a, k}; }));
+  const dato = (k, v, o) => { h.celda(f, 0, k, {letra:GRIS}); h.celda(f, 1, v, o || {negrita:1}); h.unir(f, 1, f, 8); f++; };
+  dato("Horario con datos", s.primera ? `${fmtHoraSeg(s.primera).slice(0,5)} – ${fmtHoraSeg(s.ultima).slice(0,5)}` : "—");
+  dato("Máximo de personas a la vez", s.personas_max ?? 0);
+  dato("Personas en promedio", s.personas_prom != null ? +s.personas_prom : "—", {negrita:1, num:"0.0"});
+  if (s.ruido_prom != null){ const c = hex(colorRuido(+s.ruido_prom));
+    dato("Ruido promedio", `${num1(s.ruido_prom)} dB · ${nivelRuido(+s.ruido_prom)[1]}`, {negrita:1, letra:"FFFFFF", fondo:c}); }
+  else dato("Ruido promedio", "—");
+  dato("Ruido más fuerte", s.ruido_max != null ? `${num1(s.ruido_max)} dB` : "—");
+  dato("Ruido con gente / sin gente", `${s.ruido_con_gente != null ? num1(s.ruido_con_gente) + " dB" : "—"} / ${s.ruido_sin_gente != null ? num1(s.ruido_sin_gente) + " dB" : "—"}`);
+  dato("Zona con más gente", top ? zonaDe(top.f, top.k) : "nadie");
+  dato("Posiciones registradas", m.total ?? 0);
+  f++;
+  // --- 1) zona de la cámara: mancha de ruido alrededor de la cámara (abajo al centro) ---
+  const titulo = t => { h.celda(f, 0, t, {negrita:1, tam:13, letra:AZUL}); h.unir(f, 0, f, 16); h.alto(f, 22); f++; };
+  titulo("1) Zona de la cámara: personas y ruido del día");
+  const db = s.ruido_prom != null ? +s.ruido_prom : null, pico = s.ruido_max != null ? +s.ruido_max : null;
+  h.celda(f, 0, `Más grande y más rojo = más ruido.${pico != null ? ` Pico del día: ${num1(pico)} dB.` : ""}`, {letra:GRIS, ajustar:1}); f++;
+  const rad = db != null ? radioRuido(db, 12) : 0, radP = pico != null ? radioRuido(pico, 12) : 0, col = db != null ? colorRuido(db) : [200,200,200];
+  for (let a = 0; a < 12; a++){ h.alto(f, 24);
+    for (let k = 0; k < 16; k++){ const d = Math.hypot(k + .5 - 8, 12 - (a + .5)), t = rad ? d / rad : 2;
+      const alfa = t < 1 ? .95 * Math.pow(1 - t, .45) : 0, o = {fondo: hex(mezclaBlanco(col, alfa))};
+      h.celda(f, G0 + k, "", o); }
+    if (a === 9 && db != null){ h.celda(f, G0 + 5, `${num1(db)} dB · ${nivelRuido(db)[1]}`, {negrita:1, centro:1, fondo:"FFFFFF", letra:hex(col), borde:hex(col), tam:12}); h.unir(f, G0 + 5, f, G0 + 10); }
+    if (a === 0) h.celda(f, 0, "fondo de la sala ↑", {letra:GRIS});
+    if (a === 1){ h.celda(f, G0, `${s.personas_max ?? 0} personas máx. a la vez`, {negrita:1, letra:AZUL, fondo:"FFFFFF", borde:"1D56C9", tam:12}); h.unir(f, G0, f, G0 + 6); }
+    if (a === 2){ h.celda(f, G0, `promedio ${num1(s.personas_prom ?? 0)} personas en la zona`, {letra:GRIS, fondo:"FFFFFF", borde:"1D56C9"}); h.unir(f, G0, f, G0 + 6); }
+    f++; }
+  h.alto(f, 22); for (let k = 0; k < 16; k++) h.celda(f, G0 + k, "", {fondo:"D9DEE5"});
+  h.celda(f, 0, "pared", {letra:GRIS}); h.celda(f, G0 + 6, "CÁMARA", {negrita:1, centro:1, letra:"FFFFFF", fondo:AZUL}); h.unir(f, G0 + 6, f, G0 + 9); f += 2;
+  // --- 2) minuto a minuto ---
+  if (horasDia && horasDia.length){ titulo("2) Minuto a minuto");
+    h.celda(f, 0, "Un renglón por cada minuto con datos (la cámara manda una lectura cada 10 s).", {letra:GRIS}); f++;
+    const cab = ["Minuto", "Personas promedio", "Máximo a la vez", "Ruido promedio (dB)", "Ruido pico (dB)", "Lecturas"];
+    h.celda(f, 0, cab[0], {negrita:1, fondo:"E7ECF1"}); cab.slice(1).forEach((t, i) => { h.celda(f, 1 + i*3, t, {negrita:1, fondo:"E7ECF1", centro:1, ajustar:1}); h.unir(f, 1 + i*3, f, 3 + i*3); }); h.alto(f, 30); f++;
+    const pmax = Math.max(1, ...horasDia.map(r => r.personas_max));
+    for (const r of horasDia){ h.celda(f, 0, r.m);
+      const cp = rgbDe(mezclar(Math.sqrt(Math.min(1, +r.personas / pmax)))), claro = cp[0]*.3 + cp[1]*.59 + cp[2]*.11 > 150;
+      h.celda(f, 1, +r.personas, {centro:1, num:"0.0", fondo: hex(cp), letra: claro ? "1C2430" : "FFFFFF", negrita:1}); h.unir(f, 1, f, 3);
+      h.celda(f, 4, r.personas_max, {centro:1}); h.unir(f, 4, f, 6);
+      [+r.ruido_db, +r.ruido_pico].forEach((v, i) => { h.celda(f, 7 + i*3, v, {centro:1, num:"0.0", fondo: hex(colorRuido(v)), letra:"FFFFFF", negrita:1}); h.unir(f, 7 + i*3, f, 9 + i*3); });
+      h.celda(f, 13, r.lecturas, {centro:1, letra:GRIS}); h.unir(f, 13, f, 15);
+      f++; } }
+  else { titulo("2) Minuto a minuto"); h.celda(f, 0, "Sin lecturas minuto a minuto (¿falta correr mapa-ruido.sql?).", {letra:GRIS}); }
+}
+function hojaResumen(libro, placa, dias){
+  const h = libro.hoja("Resumen"); let f = 0;
+  [30, 14, 16, 16, 20, 16, 14, 30].forEach((w, c) => h.ancho(c, w));
+  h.celda(f, 0, `Mapa de calor por días · ${info(placa).nombre} (piso ${info(placa).piso})`, {negrita:1, tam:16, letra:AZUL}); h.alto(f, 26); f++;
+  h.celda(f, 0, `Descargado el ${new Date().toLocaleString("es-PE", {timeZone:"America/Lima"})}. Cada día tiene su hoja con el mapa (pestañas de abajo).`, {letra:GRIS}); f += 2;
+  ["Día", "Cierre", "Máx. a la vez", "Personas prom.", "Ruido promedio", "Ruido máx.", "Posiciones", "Zona con más gente"].forEach((t, c) => h.celda(f, c, t, {negrita:1, fondo:"E7ECF1", centro: c ? 1 : 0}));
+  f++;
+  for (const m of dias){ const s = m.resumen || {};
+    let top = null; m.rejilla.forEach((fila, a) => fila.forEach((n, k) => { if (n && (!top || n > top.n)) top = {n, f:a, k}; }));
+    h.celda(f, 0, fmtDiaIso(m.dia) + " " + m.dia.slice(0, 4));
+    h.celda(f, 1, m.cierre ? fmtHoraSeg(m.cierre.hora).slice(0, 5) : "—", {centro:1});
+    h.celda(f, 2, s.personas_max ?? 0, {centro:1});
+    h.celda(f, 3, s.personas_prom != null ? +s.personas_prom : "", {centro:1, num:"0.0"});
+    h.celda(f, 4, s.ruido_prom != null ? +s.ruido_prom : "", s.ruido_prom != null ? {centro:1, num:"0.0 \"dB\"", fondo: hex(colorRuido(+s.ruido_prom)), letra:"FFFFFF", negrita:1} : {centro:1});
+    h.celda(f, 5, s.ruido_max != null ? +s.ruido_max : "", {centro:1, num:"0.0 \"dB\""});
+    h.celda(f, 6, m.total ?? 0, {centro:1});
+    h.celda(f, 7, top ? zonaDe(top.f, top.k) : "nadie");
+    f++; }
+  if (!dias.length) h.celda(f, 0, "No hay datos en esos días.", {letra:GRIS});
+}
+async function descargarExcel(){
+  const btn = $("mpExcel"), txt = btn.textContent, aviso = $("mpAviso");
+  if (!placaMapa){ aviso.hidden = false; aviso.className = "aviso-st gris"; aviso.textContent = "Elige una cámara primero."; return; }
+  const n = $("mpExcelDias").value, hoy = hoyLima();
+  const dias = n === "este" ? [mpRango === "ahora" ? hoy : mpDia] : Array.from({length: +n}, (_, i) => diaMenos(hoy, i));
+  btn.disabled = true; const placa = placaMapa, datos = [];
+  try {
+    for (let i = 0; i < dias.length; i++){
+      btn.textContent = `Preparando ${i + 1}/${dias.length}…`;
+      const m = await api("mapa_dia", {placa, dia: dias[i]});
+      if (!m.resumen?.lecturas) continue;
+      let horasDia = null; try { horasDia = await api("minutos_dia", {placa, dia: dias[i]}); } catch(e){}
+      datos.push({m, horasDia});
+    }
+    const libro = libroExcel();
+    hojaResumen(libro, placa, datos.map(d => d.m));
+    for (const d of datos) hojaDia(libro, placa, d.m, d.horasDia);
+    const a = Object.assign(document.createElement("a"), {href: URL.createObjectURL(libro.blob()),
+      download: `mapa-de-calor-${placa}-${dias[dias.length - 1]}${dias.length > 1 ? "_a_" + dias[0] : ""}.xlsx`});
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    aviso.hidden = false; aviso.className = "aviso-st ok";
+    aviso.textContent = datos.length ? `Excel listo: ${datos.length} día(s) con datos, una hoja por día más la hoja Resumen.` : "Se descargó el Excel, pero esos días no tienen lecturas.";
+  } catch(e){
+    aviso.hidden = false; aviso.className = "aviso-st mal";
+    aviso.innerHTML = /404|PGRST|HTTP 4/.test(e.message) ? "Para el Excel falta correr <b>mapa-ruido.sql</b> en Supabase." : "No se pudo armar el Excel (" + esc(e.message) + "). Prueba de nuevo.";
+  } finally { btn.disabled = false; btn.textContent = txt; }
+}
+$("mpExcel").addEventListener("click", descargarExcel);
 
 // ---- vista Estadísticas (watchdog) ----
 // La cámara reporta cada 10 s: cuántos pulsos mandó al NE555 y hace cuántos ms fue el último.
